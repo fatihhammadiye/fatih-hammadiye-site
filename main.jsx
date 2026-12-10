@@ -83,7 +83,10 @@ const submitOrder=async(e)=>{
  const filtered=useMemo(()=>products.filter(p=>`${p.name_tr||''} ${p.name_ar||''} ${p.description_tr||''}`.toLowerCase().includes(query.toLowerCase())),[products,query]);
  const name=(p)=>rtl?(p.name_ar||p.name_tr):(p.name_tr||p.name_ar); const desc=(p)=>rtl?(p.description_ar||p.description_tr):(p.description_tr||p.description_ar);
  const signIn=async(e)=>{e.preventDefault();setError('');const {error}=await supabase.auth.signInWithPassword({email,password});if(error)setError(t.loginError);else{setPassword('');}};
- const signOut=async()=>{await supabase.auth.signOut();setShowAdmin(false);setIsAdmin(false);};
+ const signOut = async () => {
+  await supabase.auth.signOut();
+  setIsAdmin(false);
+};
  const startNew=()=>{setEditing(null);setForm({name_tr:'',name_ar:'',description_tr:'',description_ar:'',price_try:'',price_usd:'',price_syp:'',stock:0,image_url:''});setImageFile(null);};
  const startEdit=(p)=>{setEditing(p.id);setForm({...p,price_try:p.price_try??'',price_usd:p.price_usd??'',price_syp:p.price_syp??''});setImageFile(null);};
  const saveProduct=async(e)=>{e.preventDefault();if(!supabase||!isAdmin)return;setSaving(true);setError('');let image_url=form.image_url;
