@@ -108,11 +108,11 @@ const submitOrder=async(e)=>{
   <section className="wrap categories" id="categories"><div className="sectionhead"><div><span className="eyebrow">KOLEKSİYON</span><h2>{t.categories}</h2></div></div><div className="categoryGrid">{(categories.length?categories:[{name_tr:'İç Cephe Boyaları',name_ar:'دهانات داخلية'},{name_tr:'Dış Cephe Boyaları',name_ar:'دهانات خارجية'},{name_tr:'Boya Yardımcıları',name_ar:'مستلزمات الدهان'},{name_tr:'Yapı Malzemeleri',name_ar:'مواد البناء'}]).map((c,i)=><div className="categoryTile" key={c.id||i}><div className="catIcon">{[<PaintBucket/>,<Package/>,<RefreshCw/>,<ShieldCheck/>][i%4]}</div><b>{rtl?(c.name_ar||c.name_tr):(c.name_tr||c.name_ar)}</b><span>{String(i+1).padStart(2,'0')}</span></div>)}</div></section>
   <section className="productsSection" id="products"><div className="wrap"><div className="sectionhead productHead"><div><span className="eyebrow">MAĞAZAMIZ</span><h2>{t.all}</h2></div><label className="search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t.search}/></label></div>
    {!isConfigured?<div className="empty"><Package size={30}/><p>{t.noConfig}</p></div>:loading?<div className="empty">{t.loading}</div>:filtered.length===0?<div className="empty"><Package size={30}/><p>{t.empty}</p></div>:<div className="productGrid">{filtered.map(p=><article className="productCard" key={p.id}><div className="productImage">{p.image_url?<img src={p.image_url} alt={name(p)}/>:<div className="placeholder"><PaintBucket size={42}/><span>FATİH HAMMADİYE</span></div>}</div><div className="productInfo"><small>FATİH HAMMADİYE</small><h3>{name(p)}</h3><p>{desc(p)||' '}</p><div className="productBottom"><strong>{Number(p.price_try||0).toLocaleString('tr-TR')} ₺</strong><span>{t.stock}: {p.stock??0}</span></div></div></article>)}</div>}
-    <button
+ <button
   className="primary full"
   type="button"
-  disabled={Number(p.stock||0)<1}
-  onClick={()=>addToCart(p)}
+  disabled={Number(p.stock || 0) < 1}
+  onClick={() => addToCart(p)}
 >
   <ShoppingBag size={17}/>
   Sepete Ekle
