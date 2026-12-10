@@ -1,192 +1,437 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowRight, ShoppingBag, Search, Globe2, Menu, X, ShieldCheck, PaintBucket, Package, Phone, MapPin, LogIn, LogOut, Plus, Trash2, Pencil, Upload, RefreshCw } from 'lucide-react';
+import {
+  ArrowRight, ShoppingBag, Search, Globe2, ShieldCheck,
+  PaintBucket, Package, Phone, MapPin, LogOut, Plus,
+  Trash2, Pencil, RefreshCw
+} from 'lucide-react';
 import { supabase, isConfigured } from './supabase';
 import './style.css';
 
 const copy = {
-  tr: { home:'Ana Sayfa', products:'Ürünler', categories:'Kategoriler', about:'Hakkımızda', contact:'İletişim', hero:'Renklerin ve yapı malzemelerinin güvenilir adresi', sub:'Boya, yardımcı malzemeler ve yapı ürünlerinde aradığınız çözümler.', explore:'Ürünleri İncele', all:'Tüm Ürünler', search:'Ürün ara...', empty:'Henüz ürün eklenmemiş.', admin:'Yönetici', login:'Yönetici Girişi', email:'E-posta', password:'Şifre', signIn:'Giriş Yap', signOut:'Çıkış Yap', add:'Ürün Ekle', edit:'Düzenle', delete:'Sil', name:'Ürün adı', desc:'Açıklama', price:'Fiyat (₺)', stock:'Stok', image:'Ürün fotoğrafı', save:'Kaydet', cancel:'Vazgeç', noConfig:'Site henüz veritabanına bağlanmadı. Kurulum için README dosyasına bakın.', loading:'Yükleniyor...', adminOnly:'Bu bölüm yalnızca yönetici içindir.', loginError:'Giriş başarısız. E-posta ve şifreni kontrol et.', saved:'Kaydedildi.', deleted:'Ürün silindi.', footer:'Boya ve yapı malzemelerinde hizmetinizde.', currency:'₺ Türk Lirası', upload:'Fotoğraf yükle', adminPanel:'Yönetim Paneli', welcome:'Mağazamıza hoş geldiniz', view:'Detayları Gör' },
-  ar: { home:'الرئيسية', products:'المنتجات', categories:'الفئات', about:'من نحن', contact:'اتصل بنا', hero:'وجهتك الموثوقة للدهانات ومواد البناء', sub:'حلول متنوعة من الدهانات ومستلزمات البناء.', explore:'تصفح المنتجات', all:'كل المنتجات', search:'ابحث عن منتج...', empty:'لا توجد منتجات بعد.', admin:'الإدارة', login:'دخول المدير', email:'البريد الإلكتروني', password:'كلمة المرور', signIn:'تسجيل الدخول', signOut:'تسجيل الخروج', add:'إضافة منتج', edit:'تعديل', delete:'حذف', name:'اسم المنتج', desc:'الوصف', price:'السعر (₺)', stock:'المخزون', image:'صورة المنتج', save:'حفظ', cancel:'إلغاء', noConfig:'لم يتم ربط الموقع بقاعدة البيانات بعد. راجع ملف README.', loading:'جار التحميل...', adminOnly:'هذا القسم مخصص للمدير فقط.', loginError:'فشل تسجيل الدخول. تحقق من البريد وكلمة المرور.', saved:'تم الحفظ.', deleted:'تم حذف المنتج.', footer:'في خدمتكم في الدهانات ومواد البناء.', currency:'₺ ليرة تركية', upload:'رفع صورة', adminPanel:'لوحة الإدارة', welcome:'أهلاً بكم في متجرنا', view:'عرض التفاصيل' }
-};
-function App(){
- const adminRoute = window.location.pathname.replace(/\/+$/, '') === '/admin';
- const [lang,setLang]=useState('tr'); const t=copy[lang]; const rtl=lang==='ar';
- const [products,setProducts]=useState([]); const [categories,setCategories]=useState([]); const [loading,setLoading]=useState(true); const [query,setQuery]=useState('');
- const [session,setSession]=useState(null); const [isAdmin,setIsAdmin]=useState(false); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [error,setError]=useState(''); const [notice,setNotice]=useState('');
- const [editing,setEditing]=useState(null); const [form,setForm]=useState({name_tr:'',name_ar:'',description_tr:'',description_ar:'',price_try:'',price_usd:'',price_syp:'',stock:0,image_url:''}); const [imageFile,setImageFile]=useState(null); const [saving,setSaving]=useState(false);
-  const [cart,setCart]=useState([]);
-const [cartOpen,setCartOpen]=useState(false);
-const [ordering,setOrdering]=useState(false);
-const [orderError,setOrderError]=useState('');
-const [customer,setCustomer]=useState({
-  customer_name:'',
-  phone:'',
-  country:'Türkiye',
-  address:''
-});
-
-const addToCart=(product)=>{
-  if(Number(product.stock||0)<1)return;
-  setCart(current=>{
-    const found=current.find(item=>item.product.id===product.id);
-    if(found){
-      if(found.quantity>=Number(product.stock||0))return current;
-      return current.map(item=>item.product.id===product.id
-        ? {...item,quantity:item.quantity+1}:item);
-    }
-    return [...current,{product,quantity:1}];
-  });
-  setCartOpen(true);
-};
-
-const cartTotal=cart.reduce(
-  (sum,item)=>sum+Number(item.product.price_try||0)*item.quantity,0
-);
-
-const submitOrder=async(e)=>{
-  e.preventDefault();
-  if(!supabase||!cart.length||ordering)return;
-  setOrdering(true);
-  setOrderError('');
-
-  const {data,error}=await supabase.rpc('place_order',{
-    p_customer_name:customer.customer_name.trim(),
-    p_phone:customer.phone.trim(),
-    p_country:customer.country.trim(),
-    p_address:customer.address.trim(),
-    p_items:cart.map(item=>({
-      product_id:item.product.id,
-      quantity:item.quantity
-    }))
-  });
-
-  if(error){
-    setOrderError(error.message);
-    setOrdering(false);
-    return;
+  tr: {
+    home:'Ana Sayfa', products:'Ürünler', categories:'Kategoriler', contact:'İletişim',
+    hero:'Renklerin ve yapı malzemelerinin güvenilir adresi',
+    sub:'Boya, yardımcı malzemeler ve yapı ürünlerinde aradığınız çözümler.',
+    explore:'Ürünleri İncele', all:'Tüm Ürünler', search:'Ürün ara...',
+    empty:'Henüz ürün eklenmemiş.', login:'Yönetici Girişi', email:'E-posta',
+    password:'Şifre', signIn:'Giriş Yap', signOut:'Çıkış Yap', add:'Ürün Ekle',
+    edit:'Düzenle', delete:'Sil', name:'Ürün adı', desc:'Açıklama',
+    price:'Fiyat (₺)', stock:'Stok', image:'Ürün fotoğrafı', save:'Kaydet',
+    cancel:'Vazgeç', noConfig:'Site henüz veritabanına bağlanmadı. Kurulum için README dosyasına bakın.',
+    loading:'Yükleniyor...', adminOnly:'Bu bölüm yalnızca yönetici içindir.',
+    loginError:'Giriş başarısız. E-posta ve şifreni kontrol et.',
+    saved:'Kaydedildi.', deleted:'Ürün silindi.',
+    footer:'Boya ve yapı malzemelerinde hizmetinizde.',
+    adminPanel:'Yönetim Paneli', welcome:'Mağazamıza hoş geldiniz',
+    cart:'Sepetim', addToCart:'Sepete Ekle', outOfStock:'Stokta yok'
+  },
+  ar: {
+    home:'الرئيسية', products:'المنتجات', categories:'الفئات', contact:'اتصل بنا',
+    hero:'وجهتك الموثوقة للدهانات ومواد البناء',
+    sub:'حلول متنوعة من الدهانات ومستلزمات البناء.',
+    explore:'تصفح المنتجات', all:'كل المنتجات', search:'ابحث عن منتج...',
+    empty:'لا توجد منتجات بعد.', login:'دخول المدير', email:'البريد الإلكتروني',
+    password:'كلمة المرور', signIn:'تسجيل الدخول', signOut:'تسجيل الخروج',
+    add:'إضافة منتج', edit:'تعديل', delete:'حذف', name:'اسم المنتج',
+    desc:'الوصف', price:'السعر (₺)', stock:'المخزون', image:'صورة المنتج',
+    save:'حفظ', cancel:'إلغاء',
+    noConfig:'لم يتم ربط الموقع بقاعدة البيانات بعد. راجع ملف README.',
+    loading:'جار التحميل...', adminOnly:'هذا القسم مخصص للمدير فقط.',
+    loginError:'فشل تسجيل الدخول. تحقق من البريد وكلمة المرور.',
+    saved:'تم الحفظ.', deleted:'تم حذف المنتج.',
+    footer:'في خدمتكم في الدهانات ومواد البناء.',
+    adminPanel:'لوحة الإدارة', welcome:'أهلاً بكم في متجرنا',
+    cart:'سلة التسوق', addToCart:'أضف إلى السلة', outOfStock:'غير متوفر'
   }
-
-  setCart([]);
-  setCartOpen(false);
-  setCustomer({customer_name:'',phone:'',country:'Türkiye',address:''});
-  setNotice('Siparişiniz alındı! Sipariş no: '+data);
-  await refresh();
-  setOrdering(false);
 };
- const refresh=async()=>{ if(!supabase){setLoading(false);return;} setLoading(true); const [p,c]=await Promise.all([supabase.from('products').select('*').order('id',{ascending:false}),supabase.from('categories').select('*').order('id')]); if(p.error) {
-  alert("Ürün yükleme hatası: " + p.error.message);
-} else {
-  setProducts(p.data || []);
-} if(!c.error)setCategories(c.data||[]); setLoading(false); };
- useEffect(()=>{ if(!supabase){setLoading(false);return;} refresh(); supabase.auth.getSession().then(({data})=>setSession(data.session)); const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s)); return ()=>subscription.unsubscribe(); },[]);
- useEffect(()=>{ let active=true; async function check(){if(!supabase||!session?.user){setIsAdmin(false);return;} const {data,error}=await supabase.from('admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle(); if(active)setIsAdmin(!error&&!!data);} check(); return ()=>{active=false}; },[session]);
- const filtered=useMemo(()=>products.filter(p=>`${p.name_tr||''} ${p.name_ar||''} ${p.description_tr||''}`.toLowerCase().includes(query.toLowerCase())),[products,query]);
- const name=(p)=>rtl?(p.name_ar||p.name_tr):(p.name_tr||p.name_ar); const desc=(p)=>rtl?(p.description_ar||p.description_tr):(p.description_tr||p.description_ar);
- const signIn=async(e)=>{e.preventDefault();setError('');const {error}=await supabase.auth.signInWithPassword({email,password});if(error)setError(t.loginError);else{setPassword('');}};
- const signOut = async () => {
-  await supabase.auth.signOut();
-  setIsAdmin(false);
-};
- const startNew=()=>{setEditing(null);setForm({name_tr:'',name_ar:'',description_tr:'',description_ar:'',price_try:'',price_usd:'',price_syp:'',stock:0,image_url:''});setImageFile(null);};
- const startEdit=(p)=>{setEditing(p.id);setForm({...p,price_try:p.price_try??'',price_usd:p.price_usd??'',price_syp:p.price_syp??''});setImageFile(null);};
- const saveProduct=async(e)=>{e.preventDefault();if(!supabase||!isAdmin)return;setSaving(true);setError('');let image_url=form.image_url;
-  if(imageFile){const safe=imageFile.name.toLowerCase().replace(/[^a-z0-9.-]/g,'-');const path=`${Date.now()}-${safe}`;const {error:upErr}=await supabase.storage.from('product-images').upload(path,imageFile,{upsert:false,contentType:imageFile.type});if(upErr){setError(upErr.message);setSaving(false);return;}image_url=supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl;}
-  const payload={name_tr:form.name_tr,name_ar:form.name_ar,description_tr:form.description_tr,description_ar:form.description_ar,price_try:Number(form.price_try)||0,price_usd:Number(form.price_usd)||0,price_syp:Number(form.price_syp)||0,stock:Number(form.stock)||0,image_url};
-  const result=editing?await supabase.from('products').update(payload).eq('id',editing):await supabase.from('products').insert(payload);
-  if(result.error)setError(result.error.message);else{setNotice(t.saved);startNew();await refresh();}setSaving(false);
- };
- const deleteProduct=async(id)=>{if(!confirm(t.delete+'?'))return;const {error}=await supabase.from('products').delete().eq('id',id);if(error)setError(error.message);else{setNotice(t.deleted);await refresh();}};
- if(adminRoute) return <div className="app adminRoute" dir={rtl?'rtl':'ltr'}>
-  <header className="header"><div className="wrap nav"><a className="brand" href="/"><span className="brandmark"><PaintBucket size={25}/></span><span><b>FATİH HAMMADİYE</b><small>YÖNETİM ALANI</small></span></a><div className="navactions"><button className="lang" onClick={()=>setLang(rtl?'tr':'ar')}><Globe2 size={17}/>{rtl?'Türkçe':'العربية'}</button><a className="outline" href="/">Mağazaya dön</a></div></div></header>
-  <main className="adminPanel"><div className="wrap"><div className="adminTop"><div><span className="eyebrow">FATİH HAMMADİYE</span><h2>{t.adminPanel}</h2></div>{session&&<button className="outline" onClick={signOut}><LogOut size={16}/>{t.signOut}</button>}</div>
-   {!session ? <form className="modal adminLogin" onSubmit={signIn}><div className="modalIcon"><ShieldCheck/></div><h2>{t.login}</h2><label>{t.email}<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>{t.password}<input type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label>{error&&<p className="error">{error}</p>}<button className="primary full" type="submit">{t.signIn}</button></form>
-   : !isAdmin ? <div className="empty"><ShieldCheck size={30}/><p>{t.adminOnly}</p><button className="outline" onClick={signOut}>{t.signOut}</button></div>
-   : <><form className="adminForm" onSubmit={saveProduct}><h3>{editing?t.edit:t.add}</h3><div className="formGrid"><label>Türkçe {t.name}<input required value={form.name_tr||''} onChange={e=>setForm({...form,name_tr:e.target.value})}/></label><label>العربية {t.name}<input value={form.name_ar||''} onChange={e=>setForm({...form,name_ar:e.target.value})}/></label><label>Türkçe {t.desc}<textarea value={form.description_tr||''} onChange={e=>setForm({...form,description_tr:e.target.value})}/></label><label>العربية {t.desc}<textarea value={form.description_ar||''} onChange={e=>setForm({...form,description_ar:e.target.value})}/></label><label>{t.price}<input type="number" min="0" step="0.01" value={form.price_try} onChange={e=>setForm({...form,price_try:e.target.value})}/></label><label>USD<input type="number" min="0" step="0.01" value={form.price_usd} onChange={e=>setForm({...form,price_usd:e.target.value})}/></label><label>SYP<input type="number" min="0" step="1" value={form.price_syp} onChange={e=>setForm({...form,price_syp:e.target.value})}/></label><label>{t.stock}<input type="number" min="0" step="1" value={form.stock} onChange={e=>setForm({...form,stock:e.target.value})}/></label><label className="fileLabel">{t.image}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>setImageFile(e.target.files?.[0]||null)}/></label></div>{error&&<p className="error">{error}</p>}<div className="formActions"><button className="primary" disabled={saving} type="submit"><Plus size={17}/>{saving?'...':t.save}</button><button className="outline" type="button" onClick={startNew}>{t.cancel}</button></div></form><section className="adminProductList"><h3>{t.all}</h3>{products.length===0?<p>{t.empty}</p>:products.map(p=><div className="adminProductRow" key={p.id}><span>{rtl?(p.name_ar||p.name_tr):(p.name_tr||p.name_ar)}</span><div><button className="outline" type="button" onClick={()=>{startEdit(p);window.scrollTo({top:0,behavior:'smooth'});}}><Pencil size={15}/>{t.edit}</button><button className="outline danger" type="button" onClick={()=>deleteProduct(p.id)}><Trash2 size={15}/>{t.delete}</button></div></div>)}</section></>}
-  </div></main>
- </div>;
- return <div className="app" dir={rtl?'rtl':'ltr'}>
-  <div className="topline"><div className="wrap topinner"><span><MapPin size={14}/> Kilis, Türkiye</span><span>{t.welcome}</span></div></div>
-  <header className="header"><div className="wrap nav"><a className="brand" href="#home"><span className="brandmark"><PaintBucket size={25}/></span><span><b>FATİH HAMMADİYE</b><small>BOYA & YAPI MALZEMELERİ</small></span></a><nav><a href="#home">{t.home}</a><a href="#products">{t.products}</a><a href="#categories">{t.categories}</a><a href="#contact">{t.contact}</a></nav><div className="navactions"><button className="lang" onClick={()=>setLang(rtl?'tr':'ar')}><Globe2 size={17}/>{rtl?'Türkçe':'العربية'}</button></div></div></header>
-  <main id="home"><section className="hero"><div className="wrap heroGrid"><div className="heroText"><div className="eyebrow"><span></span> FATİH HAMMADİYE</div><h1>{t.hero}</h1><p>{t.sub}</p><a className="primary" href="#products">{t.explore}<ArrowRight size={18}/></a><div className="heroFacts"><span><ShieldCheck size={17}/> Güvenilir ürünler</span><span><Package size={17}/> Yapı çözümleri</span></div></div><div className="heroArt"><div className="paintcan can1"></div><div className="paintcan can2"></div><div className="paintcan can3"></div><div className="artlabel">FATİH<br/><strong>HAMMADİYE</strong><small>RENK KATAR</small></div><div className="sun"></div></div></div></section>
-  <section className="wrap categories" id="categories"><div className="sectionhead"><div><span className="eyebrow">KOLEKSİYON</span><h2>{t.categories}</h2></div></div><div className="categoryGrid">{(categories.length?categories:[{name_tr:'İç Cephe Boyaları',name_ar:'دهانات داخلية'},{name_tr:'Dış Cephe Boyaları',name_ar:'دهانات خارجية'},{name_tr:'Boya Yardımcıları',name_ar:'مستلزمات الدهان'},{name_tr:'Yapı Malzemeleri',name_ar:'مواد البناء'}]).map((c,i)=><div className="categoryTile" key={c.id||i}><div className="catIcon">{[<PaintBucket/>,<Package/>,<RefreshCw/>,<ShieldCheck/>][i%4]}</div><b>{rtl?(c.name_ar||c.name_tr):(c.name_tr||c.name_ar)}</b><span>{String(i+1).padStart(2,'0')}</span></div>)}</div></section>
-  <section className="productsSection" id="products"><div className="wrap"><div className="sectionhead productHead"><div><span className="eyebrow">MAĞAZAMIZ</span><h2>{t.all}</h2></div><label className="search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t.search}/></label></div>
-   {!isConfigured?<div className="empty"><Package size={30}/><p>{t.noConfig}</p></div>:loading?<div className="empty">{t.loading}</div>:filtered.length===0?<div className="empty"><Package size={30}/><p>{t.empty}</p></div>:<div className="productGrid">{filtered.map(p=><article className="productCard" key={p.id}><div className="productImage">{p.image_url?<img src={p.image_url} alt={name(p)}/>:<div className="placeholder"><PaintBucket size={42}/><span>FATİH HAMMADİYE</span></div>}</div><div className="productInfo"><small>FATİH HAMMADİYE</small><h3>{name(p)}</h3><p>{desc(p)||' '}</p><div className="productBottom"><strong>{Number(p.price_try||0).toLocaleString('tr-TR')} ₺</strong><span>{t.stock}: {p.stock??0}</span></div></div></article>)}</div>}
- <button
-  className="primary full"
-  type="button"
-  disabled={Number(p.stock || 0) < 1}
-  onClick={() => addToCart(p)}
->
-  <ShoppingBag size={17}/>
-  Sepete Ekle
-</button>
-  </div></section>
-  <section className="contactBand" id="contact"><div className="wrap contactInner"><div><span className="eyebrow">BİZE ULAŞIN</span><h2>FATİH HAMMADİYE</h2><p>{t.footer}</p></div><div className="contactDetails"><span><MapPin/> Kilis, Türkiye</span><span><Phone/> Telefon bilgisi eklenecek</span></div></div></section></main>
- <footer><div className="wrap foot"><b>FATİH HAMMADİYE</b><span>© {new Date().getFullYear()} · {t.footer}</span></div></footer>
-{cartOpen && (
-  <div style={{
-    position:'fixed', inset:0, zIndex:1000,
-    background:'rgba(0,0,0,.55)',
-    display:'flex', justifyContent:'center',
-    alignItems:'center', padding:16
-  }}>
-    <section style={{
-      background:'#fff', color:'#222', width:'100%',
-      maxWidth:550, maxHeight:'90vh', overflowY:'auto',
-      borderRadius:16, padding:22
-    }}>
-      <button className="outline" onClick={()=>setCartOpen(false)}>✕</button>
-      <h2>Sepetim</h2>
 
-      {cart.length===0 ? <p>Sepetiniz boş.</p> : <>
-        {cart.map(item=>(
-          <div key={item.product.id} style={{
-            display:'flex', justifyContent:'space-between',
-            padding:'12px 0', borderBottom:'1px solid #eee'
-          }}>
-            <div>
-              <b>{rtl?(item.product.name_ar||item.product.name_tr):(item.product.name_tr||item.product.name_ar)}</b>
-              <p>{item.quantity} adet</p>
+function App() {
+  const adminRoute = window.location.pathname.replace(/\/+$/, '') === '/admin';
+  const [lang, setLang] = useState('tr');
+  const t = copy[lang];
+  const rtl = lang === 'ar';
+  const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState('');
+  const [session, setSession] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [editing, setEditing] = useState(null);
+  const [form, setForm] = useState({
+    name_tr:'', name_ar:'', description_tr:'', description_ar:'',
+    price_try:'', price_usd:'', price_syp:'', stock:0, image_url:''
+  });
+  const [imageFile, setImageFile] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [cart, setCart] = useState([]);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [ordering, setOrdering] = useState(false);
+  const [orderError, setOrderError] = useState('');
+  const [customer, setCustomer] = useState({
+    customer_name:'', phone:'', country:'Türkiye', address:''
+  });
+
+  const refresh = async () => {
+    if (!supabase) { setLoading(false); return; }
+    setLoading(true);
+    const [p, c] = await Promise.all([
+      supabase.from('products').select('*').order('id', { ascending:false }),
+      supabase.from('categories').select('*').order('id')
+    ]);
+    if (p.error) alert('Ürün yükleme hatası: ' + p.error.message);
+    else setProducts(p.data || []);
+    if (!c.error) setCategories(c.data || []);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    if (!supabase) { setLoading(false); return; }
+    refresh();
+    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data: { subscription } } =
+      supabase.auth.onAuthStateChange((_event, newSession) => setSession(newSession));
+    return () => subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    async function checkAdmin() {
+      if (!supabase || !session?.user) { setIsAdmin(false); return; }
+      const { data, error } = await supabase.from('admin_users')
+        .select('user_id').eq('user_id', session.user.id).maybeSingle();
+      if (active) setIsAdmin(!error && !!data);
+    }
+    checkAdmin();
+    return () => { active = false; };
+  }, [session]);
+
+  const filtered = useMemo(() => products.filter(p =>
+    `${p.name_tr || ''} ${p.name_ar || ''} ${p.description_tr || ''}`
+      .toLowerCase().includes(query.toLowerCase())
+  ), [products, query]);
+
+  const name = p => rtl ? (p.name_ar || p.name_tr) : (p.name_tr || p.name_ar);
+  const desc = p => rtl
+    ? (p.description_ar || p.description_tr)
+    : (p.description_tr || p.description_ar);
+
+  const addToCart = product => {
+    if (Number(product.stock || 0) < 1) return;
+    setCart(current => {
+      const found = current.find(item => item.product.id === product.id);
+      if (found) {
+        if (found.quantity >= Number(product.stock || 0)) return current;
+        return current.map(item => item.product.id === product.id
+          ? { ...item, quantity:item.quantity + 1 } : item);
+      }
+      return [...current, { product, quantity:1 }];
+    });
+    setCartOpen(true);
+  };
+
+  const changeQuantity = (productId, change) => {
+    setCart(current => current.map(item => item.product.id === productId
+      ? { ...item, quantity:item.quantity + change } : item
+    ).filter(item => item.quantity > 0));
+  };
+
+  const cartTotal = cart.reduce(
+    (sum, item) => sum + Number(item.product.price_try || 0) * item.quantity, 0
+  );
+
+  const submitOrder = async e => {
+    e.preventDefault();
+    if (!supabase || !cart.length || ordering) return;
+    setOrdering(true);
+    setOrderError('');
+    const { data, error } = await supabase.rpc('place_order', {
+      p_customer_name:customer.customer_name.trim(),
+      p_phone:customer.phone.trim(),
+      p_country:customer.country.trim(),
+      p_address:customer.address.trim(),
+      p_items:cart.map(item => ({
+        product_id:item.product.id, quantity:item.quantity
+      }))
+    });
+    if (error) {
+      setOrderError(error.message);
+      setOrdering(false);
+      return;
+    }
+    setCart([]);
+    setCartOpen(false);
+    setCustomer({ customer_name:'', phone:'', country:'Türkiye', address:'' });
+    setNotice('Siparişiniz alındı! Sipariş no: ' + data);
+    await refresh();
+    setOrdering(false);
+  };
+
+  const signIn = async e => {
+    e.preventDefault();
+    if (!supabase) return;
+    setError('');
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) setError(t.loginError);
+    else setPassword('');
+  };
+
+  const signOut = async () => {
+    if (supabase) await supabase.auth.signOut();
+    setIsAdmin(false);
+  };
+
+  const startNew = () => {
+    setEditing(null);
+    setForm({
+      name_tr:'', name_ar:'', description_tr:'', description_ar:'',
+      price_try:'', price_usd:'', price_syp:'', stock:0, image_url:''
+    });
+    setImageFile(null);
+  };
+
+  const startEdit = p => {
+    setEditing(p.id);
+    setForm({
+      ...p, price_try:p.price_try ?? '',
+      price_usd:p.price_usd ?? '', price_syp:p.price_syp ?? ''
+    });
+    setImageFile(null);
+  };
+
+  const saveProduct = async e => {
+    e.preventDefault();
+    if (!supabase || !isAdmin) return;
+    setSaving(true);
+    setError('');
+    let image_url = form.image_url;
+    if (imageFile) {
+      const safe = imageFile.name.toLowerCase().replace(/[^a-z0-9.-]/g, '-');
+      const path = `${Date.now()}-${safe}`;
+      const { error: uploadError } = await supabase.storage.from('product-images')
+        .upload(path, imageFile, { upsert:false, contentType:imageFile.type });
+      if (uploadError) {
+        setError(uploadError.message); setSaving(false); return;
+      }
+      image_url = supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+    }
+    const payload = {
+      name_tr:form.name_tr, name_ar:form.name_ar,
+      description_tr:form.description_tr, description_ar:form.description_ar,
+      price_try:Number(form.price_try) || 0,
+      price_usd:Number(form.price_usd) || 0,
+      price_syp:Number(form.price_syp) || 0,
+      stock:Number(form.stock) || 0, image_url
+    };
+    const result = editing
+      ? await supabase.from('products').update(payload).eq('id', editing)
+      : await supabase.from('products').insert(payload);
+    if (result.error) setError(result.error.message);
+    else { setNotice(t.saved); startNew(); await refresh(); }
+    setSaving(false);
+  };
+
+  const deleteProduct = async id => {
+    if (!confirm(t.delete + '?')) return;
+    const { error } = await supabase.from('products').delete().eq('id', id);
+    if (error) setError(error.message);
+    else { setNotice(t.deleted); await refresh(); }
+  };
+
+  if (adminRoute) return (
+    <div className="app adminRoute" dir={rtl ? 'rtl' : 'ltr'}>
+      <header className="header"><div className="wrap nav">
+        <a className="brand" href="/"><span className="brandmark"><PaintBucket size={25}/></span>
+          <span><b>FATİH HAMMADİYE</b><small>YÖNETİM ALANI</small></span></a>
+        <div className="navactions">
+          <button className="lang" onClick={() => setLang(rtl ? 'tr' : 'ar')}>
+            <Globe2 size={17}/>{rtl ? 'Türkçe' : 'العربية'}</button>
+          <a className="outline" href="/">Mağazaya dön</a>
+        </div>
+      </div></header>
+      <main className="adminPanel"><div className="wrap">
+        <div className="adminTop"><div><span className="eyebrow">FATİH HAMMADİYE</span><h2>{t.adminPanel}</h2></div>
+          {session && <button className="outline" onClick={signOut}><LogOut size={16}/>{t.signOut}</button>}
+        </div>
+        {!session ? (
+          <form className="modal adminLogin" onSubmit={signIn}>
+            <div className="modalIcon"><ShieldCheck/></div><h2>{t.login}</h2>
+            <label>{t.email}<input type="email" required value={email} onChange={e => setEmail(e.target.value)}/></label>
+            <label>{t.password}<input type="password" required value={password} onChange={e => setPassword(e.target.value)}/></label>
+            {error && <p className="error">{error}</p>}
+            <button className="primary full" type="submit">{t.signIn}</button>
+          </form>
+        ) : !isAdmin ? (
+          <div className="empty"><ShieldCheck size={30}/><p>{t.adminOnly}</p>
+            <button className="outline" onClick={signOut}>{t.signOut}</button></div>
+        ) : <>
+          <form className="adminForm" onSubmit={saveProduct}><h3>{editing ? t.edit : t.add}</h3>
+            <div className="formGrid">
+              <label>Türkçe {t.name}<input required value={form.name_tr || ''} onChange={e => setForm({ ...form, name_tr:e.target.value })}/></label>
+              <label>العربية {t.name}<input value={form.name_ar || ''} onChange={e => setForm({ ...form, name_ar:e.target.value })}/></label>
+              <label>Türkçe {t.desc}<textarea value={form.description_tr || ''} onChange={e => setForm({ ...form, description_tr:e.target.value })}/></label>
+              <label>العربية {t.desc}<textarea value={form.description_ar || ''} onChange={e => setForm({ ...form, description_ar:e.target.value })}/></label>
+              <label>{t.price}<input type="number" min="0" step="0.01" value={form.price_try} onChange={e => setForm({ ...form, price_try:e.target.value })}/></label>
+              <label>USD<input type="number" min="0" step="0.01" value={form.price_usd} onChange={e => setForm({ ...form, price_usd:e.target.value })}/></label>
+              <label>SYP<input type="number" min="0" step="1" value={form.price_syp} onChange={e => setForm({ ...form, price_syp:e.target.value })}/></label>
+              <label>{t.stock}<input type="number" min="0" step="1" value={form.stock} onChange={e => setForm({ ...form, stock:e.target.value })}/></label>
+              <label className="fileLabel">{t.image}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e => setImageFile(e.target.files?.[0] || null)}/></label>
             </div>
-            <b>{(Number(item.product.price_try||0)*item.quantity).toLocaleString('tr-TR')} ₺</b>
+            {error && <p className="error">{error}</p>}
+            <div className="formActions">
+              <button className="primary" disabled={saving} type="submit"><Plus size={17}/>{saving ? '...' : t.save}</button>
+              <button className="outline" type="button" onClick={startNew}>{t.cancel}</button>
+            </div>
+          </form>
+          <section className="adminProductList"><h3>{t.all}</h3>
+            {products.length === 0 ? <p>{t.empty}</p> : products.map(p => (
+              <div className="adminProductRow" key={p.id}>
+                <span>{rtl ? (p.name_ar || p.name_tr) : (p.name_tr || p.name_ar)}</span>
+                <div>
+                  <button className="outline" type="button" onClick={() => { startEdit(p); window.scrollTo({ top:0, behavior:'smooth' }); }}><Pencil size={15}/>{t.edit}</button>
+                  <button className="outline danger" type="button" onClick={() => deleteProduct(p.id)}><Trash2 size={15}/>{t.delete}</button>
+                </div>
+              </div>
+            ))}
+          </section>
+        </>}
+      </div></main>
+    </div>
+  );
+
+  return (
+    <div className="app" dir={rtl ? 'rtl' : 'ltr'}>
+      <div className="topline"><div className="wrap topinner">
+        <span><MapPin size={14}/> Kilis, Türkiye</span><span>{t.welcome}</span>
+      </div></div>
+      <header className="header"><div className="wrap nav">
+        <a className="brand" href="#home"><span className="brandmark"><PaintBucket size={25}/></span>
+          <span><b>FATİH HAMMADİYE</b><small>BOYA & YAPI MALZEMELERİ</small></span></a>
+        <nav><a href="#home">{t.home}</a><a href="#products">{t.products}</a>
+          <a href="#categories">{t.categories}</a><a href="#contact">{t.contact}</a></nav>
+        <div className="navactions">
+          <button className="outline" type="button" onClick={() => setCartOpen(true)}>
+            <ShoppingBag size={17}/>{t.cart} ({cart.reduce((n, item) => n + item.quantity, 0)})</button>
+          <button className="lang" onClick={() => setLang(rtl ? 'tr' : 'ar')}>
+            <Globe2 size={17}/>{rtl ? 'Türkçe' : 'العربية'}</button>
+        </div>
+      </div></header>
+
+      <main id="home">
+        <section className="hero"><div className="wrap heroGrid">
+          <div className="heroText"><div className="eyebrow"><span></span> FATİH HAMMADİYE</div>
+            <h1>{t.hero}</h1><p>{t.sub}</p><a className="primary" href="#products">{t.explore}<ArrowRight size={18}/></a>
+            <div className="heroFacts"><span><ShieldCheck size={17}/> Güvenilir ürünler</span><span><Package size={17}/> Yapı çözümleri</span></div>
           </div>
-        ))}
+          <div className="heroArt"><div className="paintcan can1"></div><div className="paintcan can2"></div>
+            <div className="paintcan can3"></div><div className="artlabel">FATİH<br/><strong>HAMMADİYE</strong><small>RENK KATAR</small></div><div className="sun"></div>
+          </div>
+        </div></section>
 
-        <h3>Toplam: {cartTotal.toLocaleString('tr-TR')} ₺</h3>
+        <section className="wrap categories" id="categories">
+          <div className="sectionhead"><div><span className="eyebrow">KOLEKSİYON</span><h2>{t.categories}</h2></div></div>
+          <div className="categoryGrid">
+            {(categories.length ? categories : [
+              { name_tr:'İç Cephe Boyaları', name_ar:'دهانات داخلية' },
+              { name_tr:'Dış Cephe Boyaları', name_ar:'دهانات خارجية' },
+              { name_tr:'Boya Yardımcıları', name_ar:'مستلزمات الدهان' },
+              { name_tr:'Yapı Malzemeleri', name_ar:'مواد البناء' }
+            ]).map((c, i) => (
+              <div className="categoryTile" key={c.id || i}>
+                <div className="catIcon">{[<PaintBucket/>, <Package/>, <RefreshCw/>, <ShieldCheck/>][i % 4]}</div>
+                <b>{rtl ? (c.name_ar || c.name_tr) : (c.name_tr || c.name_ar)}</b><span>{String(i + 1).padStart(2, '0')}</span>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        <form onSubmit={submitOrder}>
-          <label>Ad Soyad
-            <input required value={customer.customer_name}
-              onChange={e=>setCustomer({...customer,customer_name:e.target.value})}/>
-          </label>
+        <section className="productsSection" id="products"><div className="wrap">
+          <div className="sectionhead productHead">
+            <div><span className="eyebrow">MAĞAZAMIZ</span><h2>{t.all}</h2></div>
+            <label className="search"><Search size={18}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder={t.search}/></label>
+          </div>
+          {!isConfigured ? <div className="empty"><Package size={30}/><p>{t.noConfig}</p></div>
+          : loading ? <div className="empty">{t.loading}</div>
+          : filtered.length === 0 ? <div className="empty"><Package size={30}/><p>{t.empty}</p></div>
+          : <div className="productGrid">
+            {filtered.map(p => (
+              <article className="productCard" key={p.id}>
+                <div className="productImage">
+                  {p.image_url ? <img src={p.image_url} alt={name(p)}/>
+                    : <div className="placeholder"><PaintBucket size={42}/><span>FATİH HAMMADİYE</span></div>}
+                </div>
+                <div className="productInfo"><small>FATİH HAMMADİYE</small><h3>{name(p)}</h3>
+                  <p>{desc(p) || ' '}</p>
+                  <div className="productBottom"><strong>{Number(p.price_try || 0).toLocaleString('tr-TR')} ₺</strong><span>{t.stock}: {p.stock ?? 0}</span></div>
+                  <button className="primary full" type="button" disabled={Number(p.stock || 0) < 1}
+                    onClick={() => addToCart(p)}>
+                    <ShoppingBag size={17}/>{Number(p.stock || 0) < 1 ? t.outOfStock : t.addToCart}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>}
+        </div></section>
 
-          <label>Telefon
-            <input required type="tel" value={customer.phone}
-              onChange={e=>setCustomer({...customer,phone:e.target.value})}/>
-          </label>
+        <section className="contactBand" id="contact"><div className="wrap contactInner">
+          <div><span className="eyebrow">BİZE ULAŞIN</span><h2>FATİH HAMMADİYE</h2><p>{t.footer}</p></div>
+          <div className="contactDetails"><span><MapPin/> Kilis, Türkiye</span><span><Phone/> Telefon bilgisi eklenecek</span></div>
+        </div></section>
+      </main>
 
-          <label>Ülke
-            <input required value={customer.country}
-              onChange={e=>setCustomer({...customer,country:e.target.value})}/>
-          </label>
+      <footer><div className="wrap foot"><b>FATİH HAMMADİYE</b><span>© {new Date().getFullYear()} · {t.footer}</span></div></footer>
 
-          <label>Teslimat adresi
-            <textarea required value={customer.address}
-              onChange={e=>setCustomer({...customer,address:e.target.value})}/>
-          </label>
-
-          {orderError&&<p className="error">{orderError}</p>}
-
-          <button className="primary full" type="submit" disabled={ordering}>
-            {ordering?'Gönderiliyor...':'Siparişi Gönder'}
-          </button>
-        </form>
-      </>}
-    </section>
-  </div>
-)}
-   {notice&&<button className="toast" onClick={()=>setNotice('')}>{notice} ×</button>}
- </div>
+      {cartOpen && <div style={{
+        position:'fixed', inset:0, zIndex:1000, background:'rgba(0,0,0,.55)',
+        display:'flex', justifyContent:'center', alignItems:'center', padding:16
+      }}>
+        <section style={{
+          background:'#fff', color:'#222', width:'100%', maxWidth:550,
+          maxHeight:'90vh', overflowY:'auto', borderRadius:16, padding:22
+        }}>
+          <button className="outline" type="button" onClick={() => setCartOpen(false)}>✕</button>
+          <h2>{t.cart}</h2>
+          {cart.length === 0 ? <p>Sepetiniz boş.</p> : <>
+            {cart.map(item => <div key={item.product.id} style={{
+              display:'flex', justifyContent:'space-between', alignItems:'center',
+              gap:12, padding:'12px 0', borderBottom:'1px solid #eee'
+            }}>
+              <div><b>{rtl ? (item.product.name_ar || item.product.name_tr) : (item.product.name_tr || item.product.name_ar)}</b>
+                <p>{item.quantity} adet</p>
+                <div style={{ display:'flex', gap:8, alignItems:'center' }}>
+                  <button type="button" className="outline" onClick={() => changeQuantity(item.product.id, -1)}>−</button>
+                  <span>{item.quantity}</span>
+                  <button type="button" className="outline" disabled={item.quantity >= Number(item.product.stock || 0)}
+                    onClick={() => changeQuantity(item.product.id, 1)}>+</button>
+                </div>
+              </div>
+              <b>{(Number(item.product.price_try || 0) * item.quantity).toLocaleString('tr-TR')} ₺</b>
+            </div>)}
+            <h3>Toplam: {cartTotal.toLocaleString('tr-TR')} ₺</h3>
+            <form onSubmit={submitOrder}>
+              <label>Ad Soyad<input required value={customer.customer_name}
+                onChange={e => setCustomer({ ...customer, customer_name:e.target.value })}/></label>
+              <label>Telefon<input required type="tel" value={customer.phone}
+                onChange={e => setCustomer({ ...customer, phone:e.target.value })}/></label>
+              <label>Ülke<input required value={customer.country}
+                onChange={e => setCustomer({ ...customer, country:e.target.value })}/></label>
+              <label>Teslimat adresi<textarea required value={customer.address}
+                onChange={e => setCustomer({ ...customer, address:e.target.value })}/></label>
+              {orderError && <p className="error">{orderError}</p>}
+              <button className="primary full" type="submit" disabled={ordering}>
+                {ordering ? 'Gönderiliyor...' : 'Siparişi Gönder'}
+              </button>
+            </form>
+          </>}
+        </section>
+      </div>}
+      {notice && <button className="toast" onClick={() => setNotice('')}>{notice} ×</button>}
+    </div>
+  );
 }
 
 createRoot(document.getElementById('root')).render(<App/>);
