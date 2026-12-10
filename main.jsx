@@ -14,7 +14,11 @@ function App(){
  const [products,setProducts]=useState([]); const [categories,setCategories]=useState([]); const [loading,setLoading]=useState(true); const [query,setQuery]=useState('');
  const [session,setSession]=useState(null); const [isAdmin,setIsAdmin]=useState(false); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [error,setError]=useState(''); const [notice,setNotice]=useState('');
  const [editing,setEditing]=useState(null); const [form,setForm]=useState({name_tr:'',name_ar:'',description_tr:'',description_ar:'',price_try:'',price_usd:'',price_syp:'',stock:0,image_url:''}); const [imageFile,setImageFile]=useState(null); const [saving,setSaving]=useState(false);
- const refresh=async()=>{ if(!supabase){setLoading(false);return;} setLoading(true); const [p,c]=await Promise.all([supabase.from('products').select('*').order('id',{ascending:false}),supabase.from('categories').select('*').order('id')]); if(!p.error)setProducts(p.data||[]); if(!c.error)setCategories(c.data||[]); setLoading(false); };
+ const refresh=async()=>{ if(!supabase){setLoading(false);return;} setLoading(true); const [p,c]=await Promise.all([supabase.from('products').select('*').order('id',{ascending:false}),supabase.from('categories').select('*').order('id')]); if(p.error) {
+  alert("Ürün yükleme hatası: " + p.error.message);
+} else {
+  setProducts(p.data || []);
+} if(!c.error)setCategories(c.data||[]); setLoading(false); };
  useEffect(()=>{ if(!supabase){setLoading(false);return;} refresh(); supabase.auth.getSession().then(({data})=>setSession(data.session)); const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s)); return ()=>subscription.unsubscribe(); },[]);
  useEffect(()=>{ let active=true; async function check(){if(!supabase||!session?.user){setIsAdmin(false);return;} const {data,error}=await supabase.from('admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle(); if(active)setIsAdmin(!error&&!!data);} check(); return ()=>{active=false}; },[session]);
  const filtered=useMemo(()=>products.filter(p=>`${p.name_tr||''} ${p.name_ar||''} ${p.description_tr||''}`.toLowerCase().includes(query.toLowerCase())),[products,query]);
