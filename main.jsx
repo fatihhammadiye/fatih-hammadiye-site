@@ -119,8 +119,70 @@ const submitOrder=async(e)=>{
 </button>
   </div></section>
   <section className="contactBand" id="contact"><div className="wrap contactInner"><div><span className="eyebrow">BİZE ULAŞIN</span><h2>FATİH HAMMADİYE</h2><p>{t.footer}</p></div><div className="contactDetails"><span><MapPin/> Kilis, Türkiye</span><span><Phone/> Telefon bilgisi eklenecek</span></div></div></section></main>
-  <footer><div className="wrap foot"><b>FATİH HAMMADİYE</b><span>© {new Date().getFullYear()} · {t.footer}</span></div></footer>
-  {notice&&<button className="toast" onClick={()=>setNotice('')}>{notice} ×</button>}
+ <footer><div className="wrap foot"><b>FATİH HAMMADİYE</b><span>© {new Date().getFullYear()} · {t.footer}</span></div></footer>
+{cartOpen && (
+  <div style={{
+    position:'fixed', inset:0, zIndex:1000,
+    background:'rgba(0,0,0,.55)',
+    display:'flex', justifyContent:'center',
+    alignItems:'center', padding:16
+  }}>
+    <section style={{
+      background:'#fff', color:'#222', width:'100%',
+      maxWidth:550, maxHeight:'90vh', overflowY:'auto',
+      borderRadius:16, padding:22
+    }}>
+      <button className="outline" onClick={()=>setCartOpen(false)}>✕</button>
+      <h2>Sepetim</h2>
+
+      {cart.length===0 ? <p>Sepetiniz boş.</p> : <>
+        {cart.map(item=>(
+          <div key={item.product.id} style={{
+            display:'flex', justifyContent:'space-between',
+            padding:'12px 0', borderBottom:'1px solid #eee'
+          }}>
+            <div>
+              <b>{rtl?(item.product.name_ar||item.product.name_tr):(item.product.name_tr||item.product.name_ar)}</b>
+              <p>{item.quantity} adet</p>
+            </div>
+            <b>{(Number(item.product.price_try||0)*item.quantity).toLocaleString('tr-TR')} ₺</b>
+          </div>
+        ))}
+
+        <h3>Toplam: {cartTotal.toLocaleString('tr-TR')} ₺</h3>
+
+        <form onSubmit={submitOrder}>
+          <label>Ad Soyad
+            <input required value={customer.customer_name}
+              onChange={e=>setCustomer({...customer,customer_name:e.target.value})}/>
+          </label>
+
+          <label>Telefon
+            <input required type="tel" value={customer.phone}
+              onChange={e=>setCustomer({...customer,phone:e.target.value})}/>
+          </label>
+
+          <label>Ülke
+            <input required value={customer.country}
+              onChange={e=>setCustomer({...customer,country:e.target.value})}/>
+          </label>
+
+          <label>Teslimat adresi
+            <textarea required value={customer.address}
+              onChange={e=>setCustomer({...customer,address:e.target.value})}/>
+          </label>
+
+          {orderError&&<p className="error">{orderError}</p>}
+
+          <button className="primary full" type="submit" disabled={ordering}>
+            {ordering?'Gönderiliyor...':'Siparişi Gönder'}
+          </button>
+        </form>
+      </>}
+    </section>
+  </div>
+)}
+   {notice&&<button className="toast" onClick={()=>setNotice('')}>{notice} ×</button>}
  </div>
 }
 
