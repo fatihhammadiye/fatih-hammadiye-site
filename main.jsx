@@ -14,6 +14,65 @@ function App(){
  const [products,setProducts]=useState([]); const [categories,setCategories]=useState([]); const [loading,setLoading]=useState(true); const [query,setQuery]=useState('');
  const [session,setSession]=useState(null); const [isAdmin,setIsAdmin]=useState(false); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [error,setError]=useState(''); const [notice,setNotice]=useState('');
  const [editing,setEditing]=useState(null); const [form,setForm]=useState({name_tr:'',name_ar:'',description_tr:'',description_ar:'',price_try:'',price_usd:'',price_syp:'',stock:0,image_url:''}); const [imageFile,setImageFile]=useState(null); const [saving,setSaving]=useState(false);
+  const [cart,setCart]=useState([]);
+const [cartOpen,setCartOpen]=useState(false);
+const [ordering,setOrdering]=useState(false);
+const [orderError,setOrderError]=useState('');
+const [customer,setCustomer]=useState({
+  customer_name:'',
+  phone:'',
+  country:'Türkiye',
+  address:''
+});
+
+const addToCart=(product)=>{
+  if(Number(product.stock||0)<1)return;
+  setCart(current=>{
+    const found=current.find(item=>item.product.id===product.id);
+    if(found){
+      if(found.quantity>=Number(product.stock||0))return current;
+      return current.map(item=>item.product.id===product.id
+        ? {...item,quantity:item.quantity+1}:item);
+    }
+    return [...current,{product,quantity:1}];
+  });
+  setCartOpen(true);
+};
+
+const cartTotal=cart.reduce(
+  (sum,item)=>sum+Number(item.product.price_try||0)*item.quantity,0
+);
+
+const submitOrder=async(e)=>{
+  e.preventDefault();
+  if(!supabase||!cart.length||ordering)return;
+  setOrdering(true);
+  setOrderError('');
+
+  const {data,error}=await supabase.rpc('place_order',{
+    p_customer_name:customer.customer_name.trim(),
+    p_phone:customer.phone.trim(),
+    p_country:customer.country.trim(),
+    p_address:customer.address.trim(),
+    p_items:cart.map(item=>({
+      product_id:item.product.id,
+      quantity:item.quantity
+    }))
+  });
+
+  if(error){
+    setOrderError(error.message);
+    setOrdering(false);
+    return;
+  }
+
+  setCart([]);
+  setCartOpen(false);
+  setCustomer({customer_name:'',phone:'',country:'Türkiye',address:''});
+  setNotice('Siparişiniz alındı! Sipariş no: '+data);
+  await refresh();
+  setOrdering(false);
+};
  const refresh=async()=>{ if(!supabase){setLoading(false);return;} setLoading(true); const [p,c]=await Promise.all([supabase.from('products').select('*').order('id',{ascending:false}),supabase.from('categories').select('*').order('id')]); if(p.error) {
   alert("Ürün yükleme hatası: " + p.error.message);
 } else {
