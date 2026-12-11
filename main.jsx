@@ -26,7 +26,7 @@ const copy = {
     adminPanel:'Yönetim Paneli', welcome:'Mağazamıza hoş geldiniz',
     cart:'Sepetim', addToCart:'Sepete Ekle', outOfStock:'Stokta yok', addedToCart:'Ürün sepete eklendi.', continueShopping:'Alışverişe Devam Et', checkout:'Siparişi Tamamla', backToCart:'Sepete Dön', remove:'Kaldır', emptyCart:'Sepetiniz boş.',
     account:'Hesabım', createAccount:'Hesap Oluştur', signInAccount:'Giriş Yap', fullName:'Ad Soyad', confirmPassword:'Şifreyi Onayla', haveAccount:'Zaten hesabın var mı?', noAccount:'Hesabın yok mu?', register:'Kayıt Ol', accountRequired:'Sipariş verebilmek için önce hesabına giriş yapmalısın.', authError:'İşlem başarısız. Bilgilerini kontrol et.', passwordMismatch:'Şifreler eşleşmiyor.', signupSuccess:'Hesabın oluşturuldu. E-posta doğrulaması gerekiyorsa gelen kutunu kontrol et.', signInSuccess:'Giriş başarılı.',
-    deliveryInfo:'Teslimat bilgileri', deliverySubtitle:'Siparişinizin ulaşacağı kişi ve adres', phoneLabel:'Telefon Numarası', countryLabel:'Ülke', cityLabel:'Şehir', districtLabel:'İlçe', neighborhoodLabel:'Mahalle', addressTitle:'Adres Başlığı', home:'Ev', work:'İş yeri', other:'Diğer', streetAddress:'Açık Adres', addressPlaceholder:'Cadde, sokak, bina no, daire no ve tarifi yazın.', deliveryNote:'Teslimat Notu', optional:'İsteğe bağlı', deliveryNotePlaceholder:'Kurye için ek bilgi...', orderSummary:'Sipariş özeti', total:'Genel Toplam', pieces:'adet', deliveryFeeNote:'Teslimat ücreti varsa mağaza tarafından ayrıca bildirilecektir.', orderDisclaimer:'Siparişi onayladığınızda verdiğiniz bilgiler sipariş kaydı için kullanılacaktır. Bu ekranda henüz çevrim içi kart ödemesi alınmaz.', confirmOrder:'Siparişi Onayla', creatingOrder:'Sipariş oluşturuluyor...', passwordMin:'Şifre en az 6 karakter olmalı.', logoutAccount:'Hesaptan Çıkış Yap'
+    deliveryInfo:'Teslimat bilgileri', deliverySubtitle:'Siparişinizin ulaşacağı kişi ve adres', phoneLabel:'Telefon Numarası', countryLabel:'Ülke', cityLabel:'Şehir', districtLabel:'İlçe', neighborhoodLabel:'Mahalle', addressTitle:'Adres Başlığı', home:'Ev', work:'İş yeri', other:'Diğer', streetAddress:'Açık Adres', addressPlaceholder:'Cadde, sokak, bina no, daire no ve tarifi yazın.', deliveryNote:'Teslimat Notu', optional:'İsteğe bağlı', deliveryNotePlaceholder:'Kurye için ek bilgi...', orderSummary:'Sipariş özeti', total:'Genel Toplam', pieces:'adet', deliveryFeeNote:'Teslimat ücreti varsa mağaza tarafından ayrıca bildirilecektir.', orderDisclaimer:'Siparişi onayladığınızda verdiğiniz bilgiler sipariş kaydı için kullanılacaktır. Bu ekranda henüz çevrim içi kart ödemesi alınmaz.', confirmOrder:'Siparişi Onayla', creatingOrder:'Sipariş oluşturuluyor...', passwordMin:'Şifre en az 6 karakter olmalı.', logoutAccount:'Hesaptan Çıkış Yap', currency:'Para Birimi', currencyNote:'Seçtiğiniz para birimi ürün ve sepet fiyatlarını değiştirir. Dilediğiniz zaman değiştirebilirsiniz.', tryName:'Türk Lirası (₺)', usdName:'ABD Doları ($)', sypName:'Suriye Lirası (ل.س)'
   },
   ar: {
     home:'الرئيسية', products:'المنتجات', categories:'الفئات', contact:'اتصل بنا',
@@ -46,15 +46,41 @@ const copy = {
     adminPanel:'لوحة الإدارة', welcome:'أهلاً بكم في متجرنا',
     cart:'سلة التسوق', addToCart:'أضف إلى السلة', outOfStock:'غير متوفر', addedToCart:'تمت إضافة المنتج إلى السلة.', continueShopping:'متابعة التسوق', checkout:'إتمام الطلب', backToCart:'العودة إلى السلة', remove:'إزالة', emptyCart:'سلتك فارغة.',
     account:'حسابي', createAccount:'إنشاء حساب', signInAccount:'تسجيل الدخول', fullName:'الاسم الكامل', confirmPassword:'تأكيد كلمة المرور', haveAccount:'لديك حساب بالفعل؟', noAccount:'ليس لديك حساب؟', register:'إنشاء الحساب', accountRequired:'لإتمام الطلب، يرجى تسجيل الدخول إلى حسابك أولاً.', authError:'تعذر إتمام العملية. تحقق من بياناتك.', passwordMismatch:'كلمتا المرور غير متطابقتين.', signupSuccess:'تم إنشاء الحساب. إذا طُلب تأكيد البريد الإلكتروني، تحقق من صندوق الوارد.', signInSuccess:'تم تسجيل الدخول بنجاح.',
-    deliveryInfo:'معلومات التوصيل', deliverySubtitle:'الشخص والعنوان الذي سيصله الطلب', phoneLabel:'رقم الهاتف', countryLabel:'الدولة', cityLabel:'المدينة', districtLabel:'المنطقة', neighborhoodLabel:'الحي', addressTitle:'عنوان التوصيل', home:'المنزل', work:'العمل', other:'أخرى', streetAddress:'العنوان بالتفصيل', addressPlaceholder:'اكتب الشارع ورقم البناء والشقة وأي تفاصيل للوصول.', deliveryNote:'ملاحظات التوصيل', optional:'اختياري', deliveryNotePlaceholder:'معلومات إضافية لمندوب التوصيل...', orderSummary:'ملخص الطلب', total:'الإجمالي', pieces:'قطعة', deliveryFeeNote:'سيتم إبلاغك بأي رسوم توصيل إن وجدت.', orderDisclaimer:'ستُستخدم المعلومات المقدمة لتسجيل طلبك. الدفع الإلكتروني بالبطاقة غير متاح في هذه الصفحة حالياً.', confirmOrder:'تأكيد الطلب', creatingOrder:'جارٍ إنشاء الطلب...', passwordMin:'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.', logoutAccount:'تسجيل الخروج من الحساب'
+    deliveryInfo:'معلومات التوصيل', deliverySubtitle:'الشخص والعنوان الذي سيصله الطلب', phoneLabel:'رقم الهاتف', countryLabel:'الدولة', cityLabel:'المدينة', districtLabel:'المنطقة', neighborhoodLabel:'الحي', addressTitle:'عنوان التوصيل', home:'المنزل', work:'العمل', other:'أخرى', streetAddress:'العنوان بالتفصيل', addressPlaceholder:'اكتب الشارع ورقم البناء والشقة وأي تفاصيل للوصول.', deliveryNote:'ملاحظات التوصيل', optional:'اختياري', deliveryNotePlaceholder:'معلومات إضافية لمندوب التوصيل...', orderSummary:'ملخص الطلب', total:'الإجمالي', pieces:'قطعة', deliveryFeeNote:'سيتم إبلاغك بأي رسوم توصيل إن وجدت.', orderDisclaimer:'ستُستخدم المعلومات المقدمة لتسجيل طلبك. الدفع الإلكتروني بالبطاقة غير متاح في هذه الصفحة حالياً.', confirmOrder:'تأكيد الطلب', creatingOrder:'جارٍ إنشاء الطلب...', passwordMin:'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.', logoutAccount:'تسجيل الخروج من الحساب', currency:'العملة', currencyNote:'تغيير العملة يحدّث أسعار المنتجات والسلة، ويمكنك تغييرها في أي وقت.', tryName:'الليرة التركية (₺)', usdName:'الدولار الأمريكي ($)', sypName:'الليرة السورية (ل.س)'
   }
 };
 
 function App() {
   const adminRoute = window.location.pathname.replace(/\/+$/, '') === '/admin';
   const [lang, setLang] = useState('tr');
+  const [currency, setCurrency] = useState(() => {
+    try { return localStorage.getItem('fh_currency') || 'TRY'; } catch { return 'TRY'; }
+  });
+  const [currencyChosen, setCurrencyChosen] = useState(() => {
+    try { return localStorage.getItem('fh_currency') !== null; } catch { return false; }
+  });
   const t = copy[lang];
   const rtl = lang === 'ar';
+  useEffect(() => {
+    if (!currencyChosen) setCurrency(lang === 'ar' ? 'SYP' : 'TRY');
+  }, [lang, currencyChosen]);
+  useEffect(() => {
+    try { localStorage.setItem('fh_currency', currency); } catch {}
+  }, [currency]);
+  const chooseCurrency = value => {
+    setCurrency(value);
+    setCurrencyChosen(true);
+    try { localStorage.setItem('fh_currency', value); } catch {}
+  };
+  const getPrice = product => Number(
+    currency === 'USD' ? product.price_usd :
+    currency === 'SYP' ? product.price_syp : product.price_try
+  ) || 0;
+  const currencySymbol = currency === 'USD' ? '$' : currency === 'SYP' ? 'ل.س' : '₺';
+  const formatMoney = amount => `${Number(amount || 0).toLocaleString(rtl ? 'ar' : 'tr-TR', {
+    minimumFractionDigits: currency === 'SYP' ? 0 : 2,
+    maximumFractionDigits: currency === 'SYP' ? 0 : 2
+  })} ${currencySymbol}`;
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -159,7 +185,7 @@ function App() {
   };
 
   const cartTotal = cart.reduce(
-    (sum, item) => sum + Number(item.product.price_try || 0) * item.quantity, 0
+    (sum, item) => sum + getPrice(item.product) * item.quantity, 0
   );
 
   useEffect(() => { if (session?.user?.user_metadata?.full_name) setCustomer(current => ({ ...current, customer_name: current.customer_name || session.user.user_metadata.full_name })); }, [session]);
@@ -174,6 +200,12 @@ function App() {
       return;
     }
     if (!supabase || !cart.length || ordering) return;
+    if (currency !== 'TRY') {
+      setOrderError(rtl
+        ? 'يتم حفظ الطلبات حالياً بالليرة التركية فقط. اختر TRY لإتمام الطلب.'
+        : 'Sipariş altyapısı şu anda siparişleri yalnızca TL olarak kaydediyor. Siparişi tamamlamak için TRY seçin.');
+      return;
+    }
     setOrdering(true);
     setOrderError('');
     const { data, error } = await supabase.rpc('place_order', {
@@ -395,6 +427,13 @@ function App() {
         <nav><a href="#home">{t.home}</a><a href="#products">{t.products}</a>
           <a href="#categories">{t.categories}</a><a href="#contact">{t.contact}</a></nav>
         <div className="navactions">
+          <label style={{display:'flex',alignItems:'center',gap:6,fontSize:12,fontWeight:600}}>
+            <span>{t.currency}</span>
+            <select aria-label={t.currency} value={currency} onChange={e => chooseCurrency(e.target.value)}
+              style={{padding:'8px 9px',border:'1px solid #d9dee7',borderRadius:9,background:'#fff',maxWidth:125}}>
+              <option value="TRY">TRY ₺</option><option value="USD">USD $</option><option value="SYP">SYP ل.س</option>
+            </select>
+          </label>
           <button className="outline" type="button" onClick={() => { setCheckoutOpen(false); setCartOpen(true); }}>
             <ShoppingBag size={17}/>{t.cart} ({cart.reduce((n, item) => n + item.quantity, 0)})</button>
           {session?.user ? <button className="outline" type="button" onClick={signOut}><LogOut size={16}/>{t.logoutAccount}</button>
@@ -449,7 +488,7 @@ function App() {
                 </div>
                 <div className="productInfo"><small>FATİH HAMMADİYE</small><h3>{name(p)}</h3>
                   <p>{desc(p) || ' '}</p>
-                  <div className="productBottom"><strong>{Number(p.price_try || 0).toLocaleString('tr-TR')} ₺</strong><span>{t.stock}: {p.stock ?? 0}</span></div>
+                  <div className="productBottom"><strong>{formatMoney(getPrice(p))}</strong><span>{t.stock}: {p.stock ?? 0}</span></div>
                   <button className="primary full" type="button" disabled={Number(p.stock || 0) < 1}
                     onClick={() => addToCart(p)}>
                     <ShoppingBag size={17}/>{Number(p.stock || 0) < 1 ? t.outOfStock : t.addToCart}
@@ -496,9 +535,9 @@ function App() {
                   <button type="button" className="outline danger" onClick={() => removeFromCart(item.product.id)}>{t.remove}</button>
                 </div>
               </div>
-              <b>{(Number(item.product.price_try || 0) * item.quantity).toLocaleString('tr-TR')} ₺</b>
+              <b>{formatMoney(getPrice(item.product) * item.quantity)}</b>
             </div>)}
-            <h3>{t.total}: {cartTotal.toLocaleString('tr-TR')} ₺</h3>
+            <h3>{t.total}: {formatMoney(cartTotal)}</h3>
             <div style={{ display:'flex', gap:10, flexWrap:'wrap', marginTop:16 }}>
               <button className="outline" type="button" onClick={() => setCartOpen(false)}>{t.continueShopping}</button>
               <button className="primary" type="button" onClick={() => {
@@ -581,10 +620,10 @@ function App() {
                 </div>
                 {cart.map(item => <div key={item.product.id} style={{display:'flex',justifyContent:'space-between',gap:12,padding:'9px 0',borderBottom:'1px solid #edf0f3',fontSize:14}}>
                   <span>{rtl ? (item.product.name_ar || item.product.name_tr) : (item.product.name_tr || item.product.name_ar)} <span style={{color:'#77808d'}}>× {item.quantity} {t.pieces}</span></span>
-                  <b style={{whiteSpace:'nowrap'}}>{(Number(item.product.price_try || 0) * item.quantity).toLocaleString('tr-TR')} ₺</b>
+                  <b style={{whiteSpace:'nowrap'}}>{formatMoney(getPrice(item.product) * item.quantity)}</b>
                 </div>)}
                 <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',paddingTop:14,fontSize:17}}>
-                  <b>{t.total}</b><b style={{fontSize:21}}>{cartTotal.toLocaleString('tr-TR')} ₺</b>
+                  <b>{t.total}</b><b style={{fontSize:21}}>{formatMoney(cartTotal)}</b>
                 </div>
                 <p style={{fontSize:12,color:'#77808d',marginBottom:0}}>{t.deliveryFeeNote}</p>
               </div>
