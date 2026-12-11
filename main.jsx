@@ -333,10 +333,6 @@ function App() {
       customer_name:'', phone:'', country:'Türkiye', city:'', district:'',
       neighborhood:'', address_title:'Ev', address:'', delivery_note:''
     });
-    const [paymentMethod, setPaymentMethod] = useState('cod');
-const [trackingNumber, setTrackingNumber] = useState('');
-const [lastOrder, setLastOrder] = useState(null);
-
 const STORE_PHONE = '905435436897';
 const STORE_ADDRESS = 'Mıhali Mah. Şıh Ahmet Cad. 29/C, Kilis, Türkiye';
 const STORE_MAP = 'https://share.google/OwlTpiIHqTXmiBr8o';
@@ -349,10 +345,28 @@ const orderMessage = [
   `Ödeme: ${paymentMethod === 'cod' ? 'Kapıda ödeme' : 'WhatsApp PayLink talebi'}`
 ].join('\n');
 
+const orderMessage = [
+  `Merhaba, FATİH HAMMADİYE üzerinden sipariş oluşturdum.`,
+  `Sipariş numaram: ${data}`,
+  `Ad Soyad: ${customer.customer_name}`,
+  `Telefon: ${customer.phone}`,
+  `Toplam: ${cartTotal.toFixed(2)} TL`,
+  `Ödeme: ${paymentMethod === 'cod' ? 'Kapıda ödeme' : 'WhatsApp PayLink talebi'}`
+].join('\n');
+
 setLastOrder({
   id: data,
-  whatsappUrl: `https://wa.me/${STORE_PHONE}?text=${encodeURIComponent(orderMessage)}`
+  whatsappUrl: `https://wa.me/905435436897?text=${encodeURIComponent(orderMessage)}`
 });
+
+setCart([]);
+setCartOpen(false);
+setCheckoutOpen(false);
+setCustomer({
+  customer_name:'', phone:'', country:'Türkiye', city:'', district:'',
+  neighborhood:'', address_title:'Ev', address:'', delivery_note:''
+});
+setNotice(`${t.orderReceived} Sipariş no: ${data}`);
 
 setNotice(`${t.orderReceived} Sipariş no: ${data}`);
     await refresh();
