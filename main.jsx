@@ -336,14 +336,6 @@ function App() {
 const STORE_PHONE = '905435436897';
 const STORE_ADDRESS = 'Mıhali Mah. Şıh Ahmet Cad. 29/C, Kilis, Türkiye';
 const STORE_MAP = 'https://share.google/OwlTpiIHqTXmiBr8o';
-const orderMessage = [
-  `Merhaba, FATİH HAMMADİYE üzerinden sipariş oluşturdum.`,
-  `Sipariş numaram: ${data}`,
-  `Ad Soyad: ${customer.customer_name}`,
-  `Telefon: ${customer.phone}`,
-  `Toplam: ${cartTotal.toFixed(2)} TL`,
-  `Ödeme: ${paymentMethod === 'cod' ? 'Kapıda ödeme' : 'WhatsApp PayLink talebi'}`
-].join('\n');
 
 const orderMessage = [
   `Merhaba, FATİH HAMMADİYE üzerinden sipariş oluşturdum.`,
