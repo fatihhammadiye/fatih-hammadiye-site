@@ -74,7 +74,8 @@ function App() {
   const [ordering, setOrdering] = useState(false);
   const [orderError, setOrderError] = useState('');
   const [customer, setCustomer] = useState({
-    customer_name:'', phone:'', country:'Türkiye', address:''
+    customer_name:'', phone:'', country:'Türkiye', city:'', district:'',
+    neighborhood:'', address_title:'Ev', address:'', delivery_note:''
   });
 
   const refresh = async () => {
@@ -158,7 +159,14 @@ function App() {
       p_customer_name:customer.customer_name.trim(),
       p_phone:customer.phone.trim(),
       p_country:customer.country.trim(),
-      p_address:customer.address.trim(),
+      p_address:[
+        `Adres başlığı: ${customer.address_title}`,
+        `Şehir: ${customer.city.trim()}`,
+        `İlçe: ${customer.district.trim()}`,
+        `Mahalle: ${customer.neighborhood.trim()}`,
+        `Açık adres: ${customer.address.trim()}`,
+        customer.delivery_note.trim() ? `Teslimat notu: ${customer.delivery_note.trim()}` : ''
+      ].filter(Boolean).join(' | '),
       p_items:cart.map(item => ({
         product_id:item.product.id, quantity:item.quantity
       }))
@@ -171,7 +179,10 @@ function App() {
     setCart([]);
     setCartOpen(false);
     setCheckoutOpen(false);
-    setCustomer({ customer_name:'', phone:'', country:'Türkiye', address:'' });
+    setCustomer({
+      customer_name:'', phone:'', country:'Türkiye', city:'', district:'',
+      neighborhood:'', address_title:'Ev', address:'', delivery_note:''
+    });
     setNotice('Siparişiniz alındı! Sipariş no: ' + data);
     await refresh();
     setOrdering(false);
@@ -396,8 +407,8 @@ function App() {
         display:'flex', justifyContent:'center', alignItems:'center', padding:16
       }}>
         <section style={{
-          background:'#fff', color:'#222', width:'100%', maxWidth:550,
-          maxHeight:'90vh', overflowY:'auto', borderRadius:16, padding:22
+          background:'#fff', color:'#222', width:'100%', maxWidth:720,
+          maxHeight:'92vh', overflowY:'auto', borderRadius:16, padding:22
         }}>
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', gap:12 }}>
             <h2>{checkoutOpen ? t.checkout : t.cart}</h2>
@@ -427,24 +438,96 @@ function App() {
               <button className="primary" type="button" onClick={() => setCheckoutOpen(true)}>{t.checkout}</button>
             </div>
           </> : <>
-            <h3>Toplam: {cartTotal.toLocaleString('tr-TR')} ₺</h3>
-            <form onSubmit={submitOrder}>
-              <label>Ad Soyad<input required value={customer.customer_name}
-                onChange={e => setCustomer({ ...customer, customer_name:e.target.value })}/></label>
-              <label>Telefon<input required type="tel" value={customer.phone}
-                onChange={e => setCustomer({ ...customer, phone:e.target.value })}/></label>
-              <label>Ülke<input required value={customer.country}
-                onChange={e => setCustomer({ ...customer, country:e.target.value })}/></label>
-              <label>Teslimat adresi<textarea required value={customer.address}
-                onChange={e => setCustomer({ ...customer, address:e.target.value })}/></label>
+            <div style={{display:'grid',gridTemplateColumns:'1fr',gap:18,marginTop:8}}>
+              <div style={{background:'#f7f8fa',border:'1px solid #e8ebef',borderRadius:14,padding:16}}>
+                <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:8}}>
+                  <span style={{width:30,height:30,borderRadius:50,background:'#202b3c',color:'#fff',display:'grid',placeItems:'center',fontWeight:700}}>1</span>
+                  <div><b style={{fontSize:17}}>Teslimat bilgileri</b><div style={{fontSize:12,color:'#687385'}}>Siparişinizin ulaşacağı kişi ve adres</div></div>
+                </div>
+                <form id="checkout-form" onSubmit={submitOrder}>
+                  <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(210px,1fr))',gap:12}}>
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>Ad Soyad
+                      <input required autoComplete="name" value={customer.customer_name}
+                        onChange={e => setCustomer({ ...customer, customer_name:e.target.value })}
+                        placeholder="Teslim alacak kişinin adı soyadı"
+                        style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
+                    </label>
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>Telefon Numarası
+                      <input required type="tel" autoComplete="tel" value={customer.phone}
+                        onChange={e => setCustomer({ ...customer, phone:e.target.value })}
+                        placeholder="05XX XXX XX XX"
+                        style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
+                    </label>
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>Ülke
+                      <select required value={customer.country}
+                        onChange={e => setCustomer({ ...customer, country:e.target.value })}
+                        style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9,background:'#fff'}}>
+                        <option>Türkiye</option><option>Suriye</option><option>Diğer</option>
+                      </select>
+                    </label>
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>Şehir
+                      <input required autoComplete="address-level1" value={customer.city}
+                        onChange={e => setCustomer({ ...customer, city:e.target.value })}
+                        placeholder="Şehir"
+                        style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
+                    </label>
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>İlçe
+                      <input required autoComplete="address-level2" value={customer.district}
+                        onChange={e => setCustomer({ ...customer, district:e.target.value })}
+                        placeholder="İlçe"
+                        style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
+                    </label>
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>Mahalle
+                      <input required value={customer.neighborhood}
+                        onChange={e => setCustomer({ ...customer, neighborhood:e.target.value })}
+                        placeholder="Mahalle"
+                        style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
+                    </label>
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>Adres Başlığı
+                      <select value={customer.address_title}
+                        onChange={e => setCustomer({ ...customer, address_title:e.target.value })}
+                        style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9,background:'#fff'}}>
+                        <option>Ev</option><option>İş yeri</option><option>Diğer</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600,marginTop:12}}>Açık Adres
+                    <textarea required rows={3} autoComplete="street-address" value={customer.address}
+                      onChange={e => setCustomer({ ...customer, address:e.target.value })}
+                      placeholder="Cadde, sokak, bina no, daire no ve tarifi yazın."
+                      style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9,resize:'vertical'}}/>
+                  </label>
+                  <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600,marginTop:12}}>Teslimat Notu <span style={{fontWeight:400,color:'#788394'}}>(İsteğe bağlı)</span>
+                    <textarea rows={2} value={customer.delivery_note}
+                      onChange={e => setCustomer({ ...customer, delivery_note:e.target.value })}
+                      placeholder="Kurye için ek bilgi..."
+                      style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9,resize:'vertical'}}/>
+                  </label>
+                </form>
+              </div>
+              <div style={{border:'1px solid #e8ebef',borderRadius:14,padding:16}}>
+                <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:12}}>
+                  <span style={{width:30,height:30,borderRadius:50,background:'#202b3c',color:'#fff',display:'grid',placeItems:'center',fontWeight:700}}>2</span>
+                  <b style={{fontSize:17}}>Sipariş özeti</b>
+                </div>
+                {cart.map(item => <div key={item.product.id} style={{display:'flex',justifyContent:'space-between',gap:12,padding:'9px 0',borderBottom:'1px solid #edf0f3',fontSize:14}}>
+                  <span>{rtl ? (item.product.name_ar || item.product.name_tr) : (item.product.name_tr || item.product.name_ar)} <span style={{color:'#77808d'}}>× {item.quantity}</span></span>
+                  <b style={{whiteSpace:'nowrap'}}>{(Number(item.product.price_try || 0) * item.quantity).toLocaleString('tr-TR')} ₺</b>
+                </div>)}
+                <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',paddingTop:14,fontSize:17}}>
+                  <b>Genel Toplam</b><b style={{fontSize:21}}>{cartTotal.toLocaleString('tr-TR')} ₺</b>
+                </div>
+                <p style={{fontSize:12,color:'#77808d',marginBottom:0}}>Teslimat ücreti varsa mağaza tarafından ayrıca bildirilecektir.</p>
+              </div>
               {orderError && <p className="error">{orderError}</p>}
-              <div style={{ display:'flex', gap:10, flexWrap:'wrap', marginTop:16 }}>
+              <div style={{display:'flex',gap:10,flexWrap:'wrap',justifyContent:'space-between'}}>
                 <button className="outline" type="button" onClick={() => setCheckoutOpen(false)}>{t.backToCart}</button>
-                <button className="primary" type="submit" disabled={ordering}>
-                  {ordering ? 'Gönderiliyor...' : 'Siparişi Gönder'}
+                <button className="primary" type="submit" form="checkout-form" disabled={ordering}>
+                  {ordering ? 'Sipariş oluşturuluyor...' : 'Siparişi Onayla'}
                 </button>
               </div>
-            </form>
+              <p style={{fontSize:11,color:'#77808d',margin:0}}>Siparişi onayladığınızda verdiğiniz bilgiler sipariş kaydı için kullanılacaktır. Bu ekranda henüz çevrim içi kart ödemesi alınmaz.</p>
+            </div>
           </>}
         </section>
       </div>}
