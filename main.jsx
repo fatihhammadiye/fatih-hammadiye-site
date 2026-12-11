@@ -23,6 +23,25 @@ const copy = {
     loginError:'Giriş başarısız. E-posta ve şifreni kontrol et.',
     saved:'Kaydedildi.', deleted:'Ürün silindi.',
     footer:'Boya ve yapı malzemelerinde hizmetinizde.',
+    aboutTitle:'Hakkımızda',
+aboutText:'FATİH HAMMADİYE olarak Kilis’te boya ve yapı malzemeleri alanında hizmet veriyoruz. İhtiyacınıza uygun ürünleri ve çözümleri müşterilerimizle buluşturuyoruz.',
+addressTitleStore:'Mağaza Adresi',
+workingHours:'Çalışma Saatleri',
+weekdays:'Pazartesi – Cumartesi: 07:30 – 18:00',
+sunday:'Pazar: 10:00 – 15:00',
+callUs:'Bizi Arayın',
+whatsapp:'WhatsApp',
+trackTitle:'Sipariş Takibi',
+trackPlaceholder:'Sipariş numaranızı girin',
+trackButton:'WhatsApp ile Sorgula',
+trackInfo:'Siparişinizin durumunu öğrenmek için sipariş numaranızı WhatsApp üzerinden bize gönderin.',
+paymentTitle:'Ödeme Yöntemi',
+cashPayment:'Kapıda Ödeme',
+paylinkPayment:'WhatsApp ile PayLink İstiyorum',
+onlinePayment:'Online Kartla Ödeme',
+comingSoon:'Şu an kullanılamıyor. Yakında hizmete açılacaktır.',
+orderWhatsapp:'Sipariş Bilgilerini WhatsApp ile Gönder',
+orderReceived:'Siparişiniz alındı.',
     adminPanel:'Yönetim Paneli', welcome:'Mağazamıza hoş geldiniz',
     cart:'Sepetim', addToCart:'Sepete Ekle', outOfStock:'Stokta yok', addedToCart:'Ürün sepete eklendi.', continueShopping:'Alışverişe Devam Et', checkout:'Siparişi Tamamla', backToCart:'Sepete Dön', remove:'Kaldır', emptyCart:'Sepetiniz boş.',
     account:'Hesabım', createAccount:'Hesap Oluştur', signInAccount:'Giriş Yap', fullName:'Ad Soyad', confirmPassword:'Şifreyi Onayla', haveAccount:'Zaten hesabın var mı?', noAccount:'Hesabın yok mu?', register:'Kayıt Ol', accountRequired:'Sipariş verebilmek için önce hesabına giriş yapmalısın.', authError:'İşlem başarısız. Bilgilerini kontrol et.', passwordMismatch:'Şifreler eşleşmiyor.', signupSuccess:'Hesabın oluşturuldu. E-posta doğrulaması gerekiyorsa gelen kutunu kontrol et.', signInSuccess:'Giriş başarılı.',
@@ -43,6 +62,25 @@ const copy = {
     loginError:'فشل تسجيل الدخول. تحقق من البريد وكلمة المرور.',
     saved:'تم الحفظ.', deleted:'تم حذف المنتج.',
     footer:'في خدمتكم في الدهانات ومواد البناء.',
+    aboutTitle:'من نحن',
+aboutText:'تقدم FATİH HAMMADİYE خدماتها في مجال الدهانات ومواد البناء في مدينة كيليس، ونوفر لعملائنا المنتجات والحلول المناسبة لاحتياجاتهم.',
+addressTitleStore:'عنوان المتجر',
+workingHours:'ساعات العمل',
+weekdays:'الاثنين – السبت: 07:30 – 18:00',
+sunday:'الأحد: 10:00 – 15:00',
+callUs:'اتصل بنا',
+whatsapp:'واتساب',
+trackTitle:'تتبع الطلب',
+trackPlaceholder:'أدخل رقم الطلب',
+trackButton:'الاستفسار عبر واتساب',
+trackInfo:'أرسل رقم طلبك إلينا عبر واتساب للاستفسار عن حالته.',
+paymentTitle:'طريقة الدفع',
+cashPayment:'الدفع عند الاستلام',
+paylinkPayment:'أريد رابط دفع عبر واتساب',
+onlinePayment:'الدفع بالبطاقة عبر الإنترنت',
+comingSoon:'غير متاح حالياً. سيتم تفعيله قريباً.',
+orderWhatsapp:'إرسال تفاصيل الطلب عبر واتساب',
+orderReceived:'تم استلام طلبك.',
     adminPanel:'لوحة الإدارة', welcome:'أهلاً بكم في متجرنا',
     cart:'سلة التسوق', addToCart:'أضف إلى السلة', outOfStock:'غير متوفر', addedToCart:'تمت إضافة المنتج إلى السلة.', continueShopping:'متابعة التسوق', checkout:'إتمام الطلب', backToCart:'العودة إلى السلة', remove:'إزالة', emptyCart:'سلتك فارغة.',
     account:'حسابي', createAccount:'إنشاء حساب', signInAccount:'تسجيل الدخول', fullName:'الاسم الكامل', confirmPassword:'تأكيد كلمة المرور', haveAccount:'لديك حساب بالفعل؟', noAccount:'ليس لديك حساب؟', register:'إنشاء الحساب', accountRequired:'لإتمام الطلب، يرجى تسجيل الدخول إلى حسابك أولاً.', authError:'تعذر إتمام العملية. تحقق من بياناتك.', passwordMismatch:'كلمتا المرور غير متطابقتين.', signupSuccess:'تم إنشاء الحساب. إذا طُلب تأكيد البريد الإلكتروني، تحقق من صندوق الوارد.', signInSuccess:'تم تسجيل الدخول بنجاح.',
@@ -51,6 +89,65 @@ const copy = {
 };
 
 function App() {
+  useEffect(() => {
+  const title = rtl
+    ? 'FATİH HAMMADİYE | دهانات ومواد بناء في كيليس'
+    : 'Kilis Boya ve Yapı Malzemeleri | FATİH HAMMADİYE';
+
+  const description = rtl
+    ? 'متجر FATİH HAMMADİYE للدهانات ومواد البناء في كيليس، تركيا.'
+    : 'Kilis boya bayisi, Filli Boya ve yapı malzemeleri. FATİH HAMMADİYE mağaza ve iletişim bilgileri.';
+
+  document.title = title;
+
+  let meta = document.querySelector('meta[name="description"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'description';
+    document.head.appendChild(meta);
+  }
+  meta.content = description;
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'HardwareStore',
+    name: 'FATİH HAMMADİYE',
+    description,
+    telephone: '+90 543 543 68 97',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Mıhali Mah. Şıh Ahmet Cad. 29/C',
+      addressLocality: 'Kilis',
+      addressCountry: 'TR'
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: [
+          'Monday','Tuesday','Wednesday',
+          'Thursday','Friday','Saturday'
+        ],
+        opens: '07:30',
+        closes: '18:00'
+      },
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: 'Sunday',
+        opens: '10:00',
+        closes: '15:00'
+      }
+    ]
+  };
+
+  let script = document.getElementById('store-schema');
+  if (!script) {
+    script = document.createElement('script');
+    script.id = 'store-schema';
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+  script.textContent = JSON.stringify(schema);
+}, [rtl]);
   const adminRoute = window.location.pathname.replace(/\/+$/, '') === '/admin';
   const [lang, setLang] = useState('tr');
   const [currency, setCurrency] = useState(() => {
@@ -236,7 +333,28 @@ function App() {
       customer_name:'', phone:'', country:'Türkiye', city:'', district:'',
       neighborhood:'', address_title:'Ev', address:'', delivery_note:''
     });
-    setNotice('Siparişiniz alındı! Sipariş no: ' + data);
+    const [paymentMethod, setPaymentMethod] = useState('cod');
+const [trackingNumber, setTrackingNumber] = useState('');
+const [lastOrder, setLastOrder] = useState(null);
+
+const STORE_PHONE = '905435436897';
+const STORE_ADDRESS = 'Mıhali Mah. Şıh Ahmet Cad. 29/C, Kilis, Türkiye';
+const STORE_MAP = 'https://share.google/OwlTpiIHqTXmiBr8o';
+const orderMessage = [
+  `Merhaba, FATİH HAMMADİYE üzerinden sipariş oluşturdum.`,
+  `Sipariş numaram: ${data}`,
+  `Ad Soyad: ${customer.customer_name}`,
+  `Telefon: ${customer.phone}`,
+  `Toplam: ${cartTotal.toFixed(2)} TL`,
+  `Ödeme: ${paymentMethod === 'cod' ? 'Kapıda ödeme' : 'WhatsApp PayLink talebi'}`
+].join('\n');
+
+setLastOrder({
+  id: data,
+  whatsappUrl: `https://wa.me/${STORE_PHONE}?text=${encodeURIComponent(orderMessage)}`
+});
+
+setNotice(`${t.orderReceived} Sipariş no: ${data}`);
     await refresh();
     setOrdering(false);
   };
@@ -499,10 +617,91 @@ function App() {
           </div>}
         </div></section>
 
-        <section className="contactBand" id="contact"><div className="wrap contactInner">
-          <div><span className="eyebrow">BİZE ULAŞIN</span><h2>FATİH HAMMADİYE</h2><p>{t.footer}</p></div>
-          <div className="contactDetails"><span><MapPin/> Kilis, Türkiye</span><span><Phone/> Telefon bilgisi eklenecek</span></div>
-        </div></section>
+        <section className="wrap" style={{padding:'45px 20px'}}>
+  <div style={{
+    background:'#f5f6f8',
+    borderRadius:16,
+    padding:24,
+    maxWidth:650,
+    margin:'auto'
+  }}>
+    <h2>{t.trackTitle}</h2>
+    <p>{t.trackInfo}</p>
+
+    <input
+      type="text"
+      value={trackingNumber}
+      onChange={e => setTrackingNumber(e.target.value)}
+      placeholder={t.trackPlaceholder}
+      style={{
+        width:'100%',
+        padding:13,
+        border:'1px solid #ddd',
+        borderRadius:9,
+        boxSizing:'border-box',
+        marginBottom:12
+      }}
+    />
+
+    <a
+      className="primary"
+      href={`https://wa.me/${STORE_PHONE}?text=${encodeURIComponent(
+        (rtl ? 'مرحباً، أريد الاستفسار عن الطلب رقم: ' : 'Merhaba, şu siparişin durumunu öğrenmek istiyorum: ') + trackingNumber
+      )}`}
+      target="_blank"
+      rel="noreferrer"
+      style={{
+        display:'inline-flex',
+        textDecoration:'none',
+        opacity:trackingNumber.trim() ? 1 : 0.5,
+        pointerEvents:trackingNumber.trim() ? 'auto' : 'none'
+      }}
+    >
+      {t.trackButton}
+    </a>
+  </div>
+</section>
+        <section className="contactBand" id="contact">
+  <div className="wrap contactInner">
+    <div>
+      <span className="eyebrow">{t.aboutTitle}</span>
+      <h2>FATİH HAMMADİYE</h2>
+      <p>{t.aboutText}</p>
+    </div>
+
+    <div className="contactDetails">
+      <span>
+        <MapPin />
+        {STORE_ADDRESS}
+      </span>
+
+      <span>
+        <Phone />
+        <a href="tel:+905435436897">+90 543 543 68 97</a>
+      </span>
+
+      <span>
+        <a
+          href={`https://wa.me/${STORE_PHONE}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t.whatsapp}
+        </a>
+      </span>
+
+      <span>
+        <a href={STORE_MAP} target="_blank" rel="noreferrer">
+          {rtl ? 'افتح الموقع على الخريطة' : 'Google Haritalar’da Aç'}
+        </a>
+      </span>
+
+      <h3>{t.workingHours}</h3>
+      <span>{t.weekdays}</span>
+      <span>{t.sunday}</span>
+    </div>
+  </div>
+</section>
       </main>
 
       <footer><div className="wrap foot"><b>FATİH HAMMADİYE</b><span>© {new Date().getFullYear()} · {t.footer}</span></div></footer>
@@ -547,6 +746,47 @@ function App() {
             </div>
           </> : <>
             <div style={{display:'grid',gridTemplateColumns:'1fr',gap:18,marginTop:8}}>
+<div style={{
+  border:'1px solid #e8ebef',
+  borderRadius:14,
+  padding:16
+}}>
+  <b style={{fontSize:17}}>{t.paymentTitle}</b>
+
+  <label style={{display:'flex',gap:10,alignItems:'center',marginTop:14}}>
+    <input
+      type="radio"
+      name="payment"
+      checked={paymentMethod === 'cod'}
+      onChange={() => setPaymentMethod('cod')}
+    />
+    {t.cashPayment}
+  </label>
+
+  <label style={{display:'flex',gap:10,alignItems:'center',marginTop:12}}>
+    <input
+      type="radio"
+      name="payment"
+      checked={paymentMethod === 'paylink'}
+      onChange={() => setPaymentMethod('paylink')}
+    />
+    {t.paylinkPayment}
+  </label>
+
+  <label style={{
+    display:'flex',
+    gap:10,
+    alignItems:'center',
+    marginTop:12,
+    opacity:0.55
+  }}>
+    <input type="radio" disabled />
+    <span>
+      {t.onlinePayment}
+      <small style={{display:'block'}}>{t.comingSoon}</small>
+    </span>
+  </label>
+</div>
               <div style={{background:'#f7f8fa',border:'1px solid #e8ebef',borderRadius:14,padding:16}}>
                 <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:8}}>
                   <span style={{width:30,height:30,borderRadius:50,background:'#202b3c',color:'#fff',display:'grid',placeItems:'center',fontWeight:700}}>1</span>
@@ -670,6 +910,23 @@ function App() {
           </p>
         </section>
       </div>}
+      {lastOrder && (
+  <div style={{marginTop:20}}>
+    <p>
+      {t.orderReceived} #{lastOrder.id}
+    </p>
+
+    <a
+      className="primary"
+      href={lastOrder.whatsappUrl}
+      target="_blank"
+      rel="noreferrer"
+      style={{display:'inline-flex',textDecoration:'none'}}
+    >
+      {t.orderWhatsapp}
+    </a>
+  </div>
+)}
       {notice && <button className="toast" onClick={() => setNotice('')}>{notice} ×</button>}
     </div>
   );
