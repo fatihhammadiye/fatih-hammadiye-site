@@ -24,7 +24,7 @@ const copy = {
     saved:'Kaydedildi.', deleted:'Ürün silindi.',
     footer:'Boya ve yapı malzemelerinde hizmetinizde.',
     adminPanel:'Yönetim Paneli', welcome:'Mağazamıza hoş geldiniz',
-    cart:'Sepetim', addToCart:'Sepete Ekle', outOfStock:'Stokta yok'
+    cart:'Sepetim', addToCart:'Sepete Ekle', outOfStock:'Stokta yok', addedToCart:'Ürün sepete eklendi.', continueShopping:'Alışverişe Devam Et', checkout:'Siparişi Tamamla', backToCart:'Sepete Dön', remove:'Kaldır', emptyCart:'Sepetiniz boş.'
   },
   ar: {
     home:'الرئيسية', products:'المنتجات', categories:'الفئات', contact:'اتصل بنا',
@@ -42,7 +42,7 @@ const copy = {
     saved:'تم الحفظ.', deleted:'تم حذف المنتج.',
     footer:'في خدمتكم في الدهانات ومواد البناء.',
     adminPanel:'لوحة الإدارة', welcome:'أهلاً بكم في متجرنا',
-    cart:'سلة التسوق', addToCart:'أضف إلى السلة', outOfStock:'غير متوفر'
+    cart:'سلة التسوق', addToCart:'أضف إلى السلة', outOfStock:'غير متوفر', addedToCart:'تمت إضافة المنتج إلى السلة.', continueShopping:'متابعة التسوق', checkout:'إتمام الطلب', backToCart:'العودة إلى السلة', remove:'إزالة', emptyCart:'سلتك فارغة.'
   }
 };
 
@@ -70,6 +70,7 @@ function App() {
   const [saving, setSaving] = useState(false);
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [ordering, setOrdering] = useState(false);
   const [orderError, setOrderError] = useState('');
   const [customer, setCustomer] = useState({
@@ -131,7 +132,11 @@ function App() {
       }
       return [...current, { product, quantity:1 }];
     });
-    setCartOpen(true);
+    setNotice(t.addedToCart);
+  };
+
+  const removeFromCart = productId => {
+    setCart(current => current.filter(item => item.product.id !== productId));
   };
 
   const changeQuantity = (productId, change) => {
@@ -165,6 +170,7 @@ function App() {
     }
     setCart([]);
     setCartOpen(false);
+    setCheckoutOpen(false);
     setCustomer({ customer_name:'', phone:'', country:'Türkiye', address:'' });
     setNotice('Siparişiniz alındı! Sipariş no: ' + data);
     await refresh();
@@ -314,7 +320,7 @@ function App() {
         <nav><a href="#home">{t.home}</a><a href="#products">{t.products}</a>
           <a href="#categories">{t.categories}</a><a href="#contact">{t.contact}</a></nav>
         <div className="navactions">
-          <button className="outline" type="button" onClick={() => setCartOpen(true)}>
+          <button className="outline" type="button" onClick={() => { setCheckoutOpen(false); setCartOpen(true); }}>
             <ShoppingBag size={17}/>{t.cart} ({cart.reduce((n, item) => n + item.quantity, 0)})</button>
           <button className="lang" onClick={() => setLang(rtl ? 'tr' : 'ar')}>
             <Globe2 size={17}/>{rtl ? 'Türkçe' : 'العربية'}</button>
@@ -393,24 +399,34 @@ function App() {
           background:'#fff', color:'#222', width:'100%', maxWidth:550,
           maxHeight:'90vh', overflowY:'auto', borderRadius:16, padding:22
         }}>
-          <button className="outline" type="button" onClick={() => setCartOpen(false)}>✕</button>
-          <h2>{t.cart}</h2>
-          {cart.length === 0 ? <p>Sepetiniz boş.</p> : <>
+          <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', gap:12 }}>
+            <h2>{checkoutOpen ? t.checkout : t.cart}</h2>
+            <button className="outline" type="button" onClick={() => { setCartOpen(false); setCheckoutOpen(false); }}>✕</button>
+          </div>
+          {cart.length === 0 ? <p>{t.emptyCart}</p> : !checkoutOpen ? <>
             {cart.map(item => <div key={item.product.id} style={{
               display:'flex', justifyContent:'space-between', alignItems:'center',
               gap:12, padding:'12px 0', borderBottom:'1px solid #eee'
             }}>
-              <div><b>{rtl ? (item.product.name_ar || item.product.name_tr) : (item.product.name_tr || item.product.name_ar)}</b>
+              <div>
+                <b>{rtl ? (item.product.name_ar || item.product.name_tr) : (item.product.name_tr || item.product.name_ar)}</b>
                 <p>{item.quantity} adet</p>
                 <div style={{ display:'flex', gap:8, alignItems:'center' }}>
                   <button type="button" className="outline" onClick={() => changeQuantity(item.product.id, -1)}>−</button>
                   <span>{item.quantity}</span>
                   <button type="button" className="outline" disabled={item.quantity >= Number(item.product.stock || 0)}
                     onClick={() => changeQuantity(item.product.id, 1)}>+</button>
+                  <button type="button" className="outline danger" onClick={() => removeFromCart(item.product.id)}>{t.remove}</button>
                 </div>
               </div>
               <b>{(Number(item.product.price_try || 0) * item.quantity).toLocaleString('tr-TR')} ₺</b>
             </div>)}
+            <h3>Toplam: {cartTotal.toLocaleString('tr-TR')} ₺</h3>
+            <div style={{ display:'flex', gap:10, flexWrap:'wrap', marginTop:16 }}>
+              <button className="outline" type="button" onClick={() => setCartOpen(false)}>{t.continueShopping}</button>
+              <button className="primary" type="button" onClick={() => setCheckoutOpen(true)}>{t.checkout}</button>
+            </div>
+          </> : <>
             <h3>Toplam: {cartTotal.toLocaleString('tr-TR')} ₺</h3>
             <form onSubmit={submitOrder}>
               <label>Ad Soyad<input required value={customer.customer_name}
@@ -422,9 +438,12 @@ function App() {
               <label>Teslimat adresi<textarea required value={customer.address}
                 onChange={e => setCustomer({ ...customer, address:e.target.value })}/></label>
               {orderError && <p className="error">{orderError}</p>}
-              <button className="primary full" type="submit" disabled={ordering}>
-                {ordering ? 'Gönderiliyor...' : 'Siparişi Gönder'}
-              </button>
+              <div style={{ display:'flex', gap:10, flexWrap:'wrap', marginTop:16 }}>
+                <button className="outline" type="button" onClick={() => setCheckoutOpen(false)}>{t.backToCart}</button>
+                <button className="primary" type="submit" disabled={ordering}>
+                  {ordering ? 'Gönderiliyor...' : 'Siparişi Gönder'}
+                </button>
+              </div>
             </form>
           </>}
         </section>
