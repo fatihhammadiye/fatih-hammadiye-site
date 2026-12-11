@@ -24,7 +24,9 @@ const copy = {
     saved:'Kaydedildi.', deleted:'Ürün silindi.',
     footer:'Boya ve yapı malzemelerinde hizmetinizde.',
     adminPanel:'Yönetim Paneli', welcome:'Mağazamıza hoş geldiniz',
-    cart:'Sepetim', addToCart:'Sepete Ekle', outOfStock:'Stokta yok', addedToCart:'Ürün sepete eklendi.', continueShopping:'Alışverişe Devam Et', checkout:'Siparişi Tamamla', backToCart:'Sepete Dön', remove:'Kaldır', emptyCart:'Sepetiniz boş.'
+    cart:'Sepetim', addToCart:'Sepete Ekle', outOfStock:'Stokta yok', addedToCart:'Ürün sepete eklendi.', continueShopping:'Alışverişe Devam Et', checkout:'Siparişi Tamamla', backToCart:'Sepete Dön', remove:'Kaldır', emptyCart:'Sepetiniz boş.',
+    account:'Hesabım', createAccount:'Hesap Oluştur', signInAccount:'Giriş Yap', fullName:'Ad Soyad', confirmPassword:'Şifreyi Onayla', haveAccount:'Zaten hesabın var mı?', noAccount:'Hesabın yok mu?', register:'Kayıt Ol', accountRequired:'Sipariş verebilmek için önce hesabına giriş yapmalısın.', authError:'İşlem başarısız. Bilgilerini kontrol et.', passwordMismatch:'Şifreler eşleşmiyor.', signupSuccess:'Hesabın oluşturuldu. E-posta doğrulaması gerekiyorsa gelen kutunu kontrol et.', signInSuccess:'Giriş başarılı.',
+    deliveryInfo:'Teslimat bilgileri', deliverySubtitle:'Siparişinizin ulaşacağı kişi ve adres', phoneLabel:'Telefon Numarası', countryLabel:'Ülke', cityLabel:'Şehir', districtLabel:'İlçe', neighborhoodLabel:'Mahalle', addressTitle:'Adres Başlığı', home:'Ev', work:'İş yeri', other:'Diğer', streetAddress:'Açık Adres', addressPlaceholder:'Cadde, sokak, bina no, daire no ve tarifi yazın.', deliveryNote:'Teslimat Notu', optional:'İsteğe bağlı', deliveryNotePlaceholder:'Kurye için ek bilgi...', orderSummary:'Sipariş özeti', total:'Genel Toplam', pieces:'adet', deliveryFeeNote:'Teslimat ücreti varsa mağaza tarafından ayrıca bildirilecektir.', orderDisclaimer:'Siparişi onayladığınızda verdiğiniz bilgiler sipariş kaydı için kullanılacaktır. Bu ekranda henüz çevrim içi kart ödemesi alınmaz.', confirmOrder:'Siparişi Onayla', creatingOrder:'Sipariş oluşturuluyor...', passwordMin:'Şifre en az 6 karakter olmalı.', logoutAccount:'Hesaptan Çıkış Yap'
   },
   ar: {
     home:'الرئيسية', products:'المنتجات', categories:'الفئات', contact:'اتصل بنا',
@@ -42,7 +44,9 @@ const copy = {
     saved:'تم الحفظ.', deleted:'تم حذف المنتج.',
     footer:'في خدمتكم في الدهانات ومواد البناء.',
     adminPanel:'لوحة الإدارة', welcome:'أهلاً بكم في متجرنا',
-    cart:'سلة التسوق', addToCart:'أضف إلى السلة', outOfStock:'غير متوفر', addedToCart:'تمت إضافة المنتج إلى السلة.', continueShopping:'متابعة التسوق', checkout:'إتمام الطلب', backToCart:'العودة إلى السلة', remove:'إزالة', emptyCart:'سلتك فارغة.'
+    cart:'سلة التسوق', addToCart:'أضف إلى السلة', outOfStock:'غير متوفر', addedToCart:'تمت إضافة المنتج إلى السلة.', continueShopping:'متابعة التسوق', checkout:'إتمام الطلب', backToCart:'العودة إلى السلة', remove:'إزالة', emptyCart:'سلتك فارغة.',
+    account:'حسابي', createAccount:'إنشاء حساب', signInAccount:'تسجيل الدخول', fullName:'الاسم الكامل', confirmPassword:'تأكيد كلمة المرور', haveAccount:'لديك حساب بالفعل؟', noAccount:'ليس لديك حساب؟', register:'إنشاء الحساب', accountRequired:'لإتمام الطلب، يرجى تسجيل الدخول إلى حسابك أولاً.', authError:'تعذر إتمام العملية. تحقق من بياناتك.', passwordMismatch:'كلمتا المرور غير متطابقتين.', signupSuccess:'تم إنشاء الحساب. إذا طُلب تأكيد البريد الإلكتروني، تحقق من صندوق الوارد.', signInSuccess:'تم تسجيل الدخول بنجاح.',
+    deliveryInfo:'معلومات التوصيل', deliverySubtitle:'الشخص والعنوان الذي سيصله الطلب', phoneLabel:'رقم الهاتف', countryLabel:'الدولة', cityLabel:'المدينة', districtLabel:'المنطقة', neighborhoodLabel:'الحي', addressTitle:'عنوان التوصيل', home:'المنزل', work:'العمل', other:'أخرى', streetAddress:'العنوان بالتفصيل', addressPlaceholder:'اكتب الشارع ورقم البناء والشقة وأي تفاصيل للوصول.', deliveryNote:'ملاحظات التوصيل', optional:'اختياري', deliveryNotePlaceholder:'معلومات إضافية لمندوب التوصيل...', orderSummary:'ملخص الطلب', total:'الإجمالي', pieces:'قطعة', deliveryFeeNote:'سيتم إبلاغك بأي رسوم توصيل إن وجدت.', orderDisclaimer:'ستُستخدم المعلومات المقدمة لتسجيل طلبك. الدفع الإلكتروني بالبطاقة غير متاح في هذه الصفحة حالياً.', confirmOrder:'تأكيد الطلب', creatingOrder:'جارٍ إنشاء الطلب...', passwordMin:'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.', logoutAccount:'تسجيل الخروج من الحساب'
   }
 };
 
@@ -73,6 +77,14 @@ function App() {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [ordering, setOrdering] = useState(false);
   const [orderError, setOrderError] = useState('');
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState('signup');
+  const [authName, setAuthName] = useState('');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authConfirm, setAuthConfirm] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [authBusy, setAuthBusy] = useState(false);
   const [customer, setCustomer] = useState({
     customer_name:'', phone:'', country:'Türkiye', city:'', district:'',
     neighborhood:'', address_title:'Ev', address:'', delivery_note:''
@@ -150,8 +162,17 @@ function App() {
     (sum, item) => sum + Number(item.product.price_try || 0) * item.quantity, 0
   );
 
+  useEffect(() => { if (session?.user?.user_metadata?.full_name) setCustomer(current => ({ ...current, customer_name: current.customer_name || session.user.user_metadata.full_name })); }, [session]);
+
   const submitOrder = async e => {
     e.preventDefault();
+    if (!session?.user) {
+      setCheckoutOpen(false);
+      setAuthMode('signup');
+      setAuthOpen(true);
+      setAuthError(t.accountRequired);
+      return;
+    }
     if (!supabase || !cart.length || ordering) return;
     setOrdering(true);
     setOrderError('');
@@ -197,9 +218,52 @@ function App() {
     else setPassword('');
   };
 
+  const customerSignIn = async e => {
+    e.preventDefault();
+    if (!supabase || authBusy) return;
+    setAuthBusy(true); setAuthError('');
+    const { error } = await supabase.auth.signInWithPassword({
+      email:authEmail.trim(), password:authPassword
+    });
+    if (error) setAuthError(t.authError);
+    else {
+      setAuthOpen(false); setAuthPassword('');
+      setNotice(t.signInSuccess);
+      if (cart.length) { setCartOpen(true); setCheckoutOpen(true); }
+    }
+    setAuthBusy(false);
+  };
+
+  const customerSignUp = async e => {
+    e.preventDefault();
+    if (!supabase || authBusy) return;
+    setAuthError('');
+    if (authPassword.length < 6) { setAuthError(t.passwordMin); return; }
+    if (authPassword !== authConfirm) { setAuthError(t.passwordMismatch); return; }
+    setAuthBusy(true);
+    const { data, error } = await supabase.auth.signUp({
+      email:authEmail.trim(),
+      password:authPassword,
+      options:{ data:{ full_name:authName.trim() } }
+    });
+    if (error) setAuthError(t.authError);
+    else if (data.session) {
+      setAuthOpen(false);
+      setCustomer(current => ({ ...current, customer_name:authName.trim() }));
+      setAuthPassword(''); setAuthConfirm('');
+      setNotice(t.signupSuccess);
+      if (cart.length) { setCartOpen(true); setCheckoutOpen(true); }
+    } else {
+      setAuthOpen(false);
+      setNotice(t.signupSuccess);
+    }
+    setAuthBusy(false);
+  };
+
   const signOut = async () => {
     if (supabase) await supabase.auth.signOut();
     setIsAdmin(false);
+    setAuthOpen(false);
   };
 
   const startNew = () => {
@@ -333,6 +397,8 @@ function App() {
         <div className="navactions">
           <button className="outline" type="button" onClick={() => { setCheckoutOpen(false); setCartOpen(true); }}>
             <ShoppingBag size={17}/>{t.cart} ({cart.reduce((n, item) => n + item.quantity, 0)})</button>
+          {session?.user ? <button className="outline" type="button" onClick={signOut}><LogOut size={16}/>{t.logoutAccount}</button>
+            : <button className="outline" type="button" onClick={() => { setAuthMode('signin'); setAuthError(''); setAuthOpen(true); }}>{t.account}</button>}
           <button className="lang" onClick={() => setLang(rtl ? 'tr' : 'ar')}>
             <Globe2 size={17}/>{rtl ? 'Türkçe' : 'العربية'}</button>
         </div>
@@ -421,7 +487,7 @@ function App() {
             }}>
               <div>
                 <b>{rtl ? (item.product.name_ar || item.product.name_tr) : (item.product.name_tr || item.product.name_ar)}</b>
-                <p>{item.quantity} adet</p>
+                <p>{item.quantity} {t.pieces}</p>
                 <div style={{ display:'flex', gap:8, alignItems:'center' }}>
                   <button type="button" className="outline" onClick={() => changeQuantity(item.product.id, -1)}>−</button>
                   <span>{item.quantity}</span>
@@ -432,75 +498,78 @@ function App() {
               </div>
               <b>{(Number(item.product.price_try || 0) * item.quantity).toLocaleString('tr-TR')} ₺</b>
             </div>)}
-            <h3>Toplam: {cartTotal.toLocaleString('tr-TR')} ₺</h3>
+            <h3>{t.total}: {cartTotal.toLocaleString('tr-TR')} ₺</h3>
             <div style={{ display:'flex', gap:10, flexWrap:'wrap', marginTop:16 }}>
               <button className="outline" type="button" onClick={() => setCartOpen(false)}>{t.continueShopping}</button>
-              <button className="primary" type="button" onClick={() => setCheckoutOpen(true)}>{t.checkout}</button>
+              <button className="primary" type="button" onClick={() => {
+                if (!session?.user) { setAuthMode('signup'); setAuthError(t.accountRequired); setAuthOpen(true); }
+                else setCheckoutOpen(true);
+              }}>{t.checkout}</button>
             </div>
           </> : <>
             <div style={{display:'grid',gridTemplateColumns:'1fr',gap:18,marginTop:8}}>
               <div style={{background:'#f7f8fa',border:'1px solid #e8ebef',borderRadius:14,padding:16}}>
                 <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:8}}>
                   <span style={{width:30,height:30,borderRadius:50,background:'#202b3c',color:'#fff',display:'grid',placeItems:'center',fontWeight:700}}>1</span>
-                  <div><b style={{fontSize:17}}>Teslimat bilgileri</b><div style={{fontSize:12,color:'#687385'}}>Siparişinizin ulaşacağı kişi ve adres</div></div>
+                  <div><b style={{fontSize:17}}>{t.deliveryInfo}</b><div style={{fontSize:12,color:'#687385'}}>{t.deliverySubtitle}</div></div>
                 </div>
                 <form id="checkout-form" onSubmit={submitOrder}>
                   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(210px,1fr))',gap:12}}>
-                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>Ad Soyad
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>{t.fullName}
                       <input required autoComplete="name" value={customer.customer_name}
                         onChange={e => setCustomer({ ...customer, customer_name:e.target.value })}
                         placeholder="Teslim alacak kişinin adı soyadı"
                         style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
                     </label>
-                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>Telefon Numarası
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>{t.phoneLabel}
                       <input required type="tel" autoComplete="tel" value={customer.phone}
                         onChange={e => setCustomer({ ...customer, phone:e.target.value })}
                         placeholder="05XX XXX XX XX"
                         style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
                     </label>
-                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>Ülke
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>{t.countryLabel}
                       <select required value={customer.country}
                         onChange={e => setCustomer({ ...customer, country:e.target.value })}
                         style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9,background:'#fff'}}>
-                        <option>Türkiye</option><option>Suriye</option><option>Diğer</option>
+                        <option value="Türkiye">{rtl ? 'تركيا' : 'Türkiye'}</option><option value="Suriye">{rtl ? 'سوريا' : 'Suriye'}</option><option value="Diğer">{t.other}</option>
                       </select>
                     </label>
-                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>Şehir
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>{t.cityLabel}
                       <input required autoComplete="address-level1" value={customer.city}
                         onChange={e => setCustomer({ ...customer, city:e.target.value })}
                         placeholder="Şehir"
                         style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
                     </label>
-                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>İlçe
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>{t.districtLabel}
                       <input required autoComplete="address-level2" value={customer.district}
                         onChange={e => setCustomer({ ...customer, district:e.target.value })}
                         placeholder="İlçe"
                         style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
                     </label>
-                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>Mahalle
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>{t.neighborhoodLabel}
                       <input required value={customer.neighborhood}
                         onChange={e => setCustomer({ ...customer, neighborhood:e.target.value })}
                         placeholder="Mahalle"
                         style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
                     </label>
-                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>Adres Başlığı
+                    <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600}}>{t.addressTitle}
                       <select value={customer.address_title}
                         onChange={e => setCustomer({ ...customer, address_title:e.target.value })}
                         style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9,background:'#fff'}}>
-                        <option>Ev</option><option>İş yeri</option><option>Diğer</option>
+                        <option>{t.home}</option><option>{t.work}</option><option>{t.other}</option>
                       </select>
                     </label>
                   </div>
-                  <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600,marginTop:12}}>Açık Adres
+                  <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600,marginTop:12}}>{t.streetAddress}
                     <textarea required rows={3} autoComplete="street-address" value={customer.address}
                       onChange={e => setCustomer({ ...customer, address:e.target.value })}
-                      placeholder="Cadde, sokak, bina no, daire no ve tarifi yazın."
+                      placeholder={t.addressPlaceholder}
                       style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9,resize:'vertical'}}/>
                   </label>
-                  <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600,marginTop:12}}>Teslimat Notu <span style={{fontWeight:400,color:'#788394'}}>(İsteğe bağlı)</span>
+                  <label style={{display:'grid',gap:6,fontSize:13,fontWeight:600,marginTop:12}}>{t.deliveryNote} <span style={{fontWeight:400,color:'#788394'}}>({t.optional})</span>
                     <textarea rows={2} value={customer.delivery_note}
                       onChange={e => setCustomer({ ...customer, delivery_note:e.target.value })}
-                      placeholder="Kurye için ek bilgi..."
+                      placeholder={t.deliveryNotePlaceholder}
                       style={{width:'100%',boxSizing:'border-box',padding:12,border:'1px solid #d9dee7',borderRadius:9,resize:'vertical'}}/>
                   </label>
                 </form>
@@ -508,27 +577,58 @@ function App() {
               <div style={{border:'1px solid #e8ebef',borderRadius:14,padding:16}}>
                 <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:12}}>
                   <span style={{width:30,height:30,borderRadius:50,background:'#202b3c',color:'#fff',display:'grid',placeItems:'center',fontWeight:700}}>2</span>
-                  <b style={{fontSize:17}}>Sipariş özeti</b>
+                  <b style={{fontSize:17}}>{t.orderSummary}</b>
                 </div>
                 {cart.map(item => <div key={item.product.id} style={{display:'flex',justifyContent:'space-between',gap:12,padding:'9px 0',borderBottom:'1px solid #edf0f3',fontSize:14}}>
-                  <span>{rtl ? (item.product.name_ar || item.product.name_tr) : (item.product.name_tr || item.product.name_ar)} <span style={{color:'#77808d'}}>× {item.quantity}</span></span>
+                  <span>{rtl ? (item.product.name_ar || item.product.name_tr) : (item.product.name_tr || item.product.name_ar)} <span style={{color:'#77808d'}}>× {item.quantity} {t.pieces}</span></span>
                   <b style={{whiteSpace:'nowrap'}}>{(Number(item.product.price_try || 0) * item.quantity).toLocaleString('tr-TR')} ₺</b>
                 </div>)}
                 <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',paddingTop:14,fontSize:17}}>
-                  <b>Genel Toplam</b><b style={{fontSize:21}}>{cartTotal.toLocaleString('tr-TR')} ₺</b>
+                  <b>{t.total}</b><b style={{fontSize:21}}>{cartTotal.toLocaleString('tr-TR')} ₺</b>
                 </div>
-                <p style={{fontSize:12,color:'#77808d',marginBottom:0}}>Teslimat ücreti varsa mağaza tarafından ayrıca bildirilecektir.</p>
+                <p style={{fontSize:12,color:'#77808d',marginBottom:0}}>{t.deliveryFeeNote}</p>
               </div>
               {orderError && <p className="error">{orderError}</p>}
               <div style={{display:'flex',gap:10,flexWrap:'wrap',justifyContent:'space-between'}}>
                 <button className="outline" type="button" onClick={() => setCheckoutOpen(false)}>{t.backToCart}</button>
                 <button className="primary" type="submit" form="checkout-form" disabled={ordering}>
-                  {ordering ? 'Sipariş oluşturuluyor...' : 'Siparişi Onayla'}
+                  {ordering ? t.creatingOrder : t.confirmOrder}
                 </button>
               </div>
-              <p style={{fontSize:11,color:'#77808d',margin:0}}>Siparişi onayladığınızda verdiğiniz bilgiler sipariş kaydı için kullanılacaktır. Bu ekranda henüz çevrim içi kart ödemesi alınmaz.</p>
+              <p style={{fontSize:11,color:'#77808d',margin:0}}>{t.orderDisclaimer}</p>
             </div>
           </>}
+        </section>
+      </div>}
+      {authOpen && <div style={{position:'fixed',inset:0,zIndex:1200,background:'rgba(0,0,0,.58)',display:'flex',justifyContent:'center',alignItems:'center',padding:16}}>
+        <section style={{background:'#fff',color:'#202733',width:'100%',maxWidth:460,maxHeight:'92vh',overflowY:'auto',borderRadius:18,padding:24,boxShadow:'0 24px 80px rgba(0,0,0,.22)'}} dir={rtl ? 'rtl' : 'ltr'}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12}}>
+            <div><small style={{color:'#7b8492',fontWeight:700}}>FATİH HAMMADİYE</small><h2 style={{margin:'5px 0 0'}}>{authMode === 'signup' ? t.createAccount : t.signInAccount}</h2></div>
+            <button className="outline" type="button" onClick={() => setAuthOpen(false)}>✕</button>
+          </div>
+          <div style={{display:'flex',gap:8,margin:'20px 0'}}>
+            <button type="button" className={authMode === 'signup' ? 'primary' : 'outline'} onClick={() => {setAuthMode('signup');setAuthError('');}}>{t.register}</button>
+            <button type="button" className={authMode === 'signin' ? 'primary' : 'outline'} onClick={() => {setAuthMode('signin');setAuthError('');}}>{t.signInAccount}</button>
+          </div>
+          <form onSubmit={authMode === 'signup' ? customerSignUp : customerSignIn} style={{display:'grid',gap:12}}>
+            {authMode === 'signup' && <label style={{display:'grid',gap:6,fontWeight:600,fontSize:13}}>{t.fullName}
+              <input required autoComplete="name" value={authName} onChange={e => setAuthName(e.target.value)} style={{padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
+            </label>}
+            <label style={{display:'grid',gap:6,fontWeight:600,fontSize:13}}>{t.email}
+              <input required type="email" autoComplete="email" value={authEmail} onChange={e => setAuthEmail(e.target.value)} style={{padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
+            </label>
+            <label style={{display:'grid',gap:6,fontWeight:600,fontSize:13}}>{t.password}
+              <input required type="password" minLength={6} autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'} value={authPassword} onChange={e => setAuthPassword(e.target.value)} style={{padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
+            </label>
+            {authMode === 'signup' && <label style={{display:'grid',gap:6,fontWeight:600,fontSize:13}}>{t.confirmPassword}
+              <input required type="password" minLength={6} autoComplete="new-password" value={authConfirm} onChange={e => setAuthConfirm(e.target.value)} style={{padding:12,border:'1px solid #d9dee7',borderRadius:9}}/>
+            </label>}
+            {authError && <p className="error" style={{margin:0}}>{authError}</p>}
+            <button className="primary full" type="submit" disabled={authBusy}>{authBusy ? '...' : authMode === 'signup' ? t.createAccount : t.signInAccount}</button>
+          </form>
+          <p style={{fontSize:13,color:'#657184',marginBottom:0}}>{authMode === 'signup' ? t.haveAccount : t.noAccount}
+            {' '}<button type="button" className="lang" onClick={() => {setAuthMode(authMode === 'signup' ? 'signin' : 'signup');setAuthError('');}}>{authMode === 'signup' ? t.signInAccount : t.register}</button>
+          </p>
         </section>
       </div>}
       {notice && <button className="toast" onClick={() => setNotice('')}>{notice} ×</button>}
