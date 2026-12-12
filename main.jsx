@@ -88,7 +88,22 @@ orderReceived:'تم استلام طلبك.',
   }
 };
 
+
+const STORE_PHONE = '905435436897';
+const STORE_ADDRESS = 'Mıhali Mah. Şıh Ahmet Cad. 29/C, Kilis, Türkiye';
+const STORE_MAP = 'https://share.google/OwlTpiIHqTXmiBr8o';
+
 function App() {
+  const adminRoute = window.location.pathname.replace(/\/+$/, '') === '/admin';
+  const [lang, setLang] = useState('tr');
+  const [currency, setCurrency] = useState(() => {
+    try { return localStorage.getItem('fh_currency') || 'TRY'; } catch { return 'TRY'; }
+  });
+  const [currencyChosen, setCurrencyChosen] = useState(() => {
+    try { return localStorage.getItem('fh_currency') !== null; } catch { return false; }
+  });
+  const t = copy[lang];
+  const rtl = lang === 'ar';
   useEffect(() => {
   const title = rtl
     ? 'FATİH HAMMADİYE | دهانات ومواد بناء في كيليس'
@@ -148,16 +163,6 @@ function App() {
   }
   script.textContent = JSON.stringify(schema);
 }, [rtl]);
-  const adminRoute = window.location.pathname.replace(/\/+$/, '') === '/admin';
-  const [lang, setLang] = useState('tr');
-  const [currency, setCurrency] = useState(() => {
-    try { return localStorage.getItem('fh_currency') || 'TRY'; } catch { return 'TRY'; }
-  });
-  const [currencyChosen, setCurrencyChosen] = useState(() => {
-    try { return localStorage.getItem('fh_currency') !== null; } catch { return false; }
-  });
-  const t = copy[lang];
-  const rtl = lang === 'ar';
   useEffect(() => {
     if (!currencyChosen) setCurrency(lang === 'ar' ? 'SYP' : 'TRY');
   }, [lang, currencyChosen]);
@@ -196,6 +201,9 @@ function App() {
   const [imageFile, setImageFile] = useState(null);
   const [saving, setSaving] = useState(false);
   const [cart, setCart] = useState([]);
+  const [trackingNumber, setTrackingNumber] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState('cod');
+  const [lastOrder, setLastOrder] = useState(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [ordering, setOrdering] = useState(false);
@@ -315,7 +323,8 @@ function App() {
         `İlçe: ${customer.district.trim()}`,
         `Mahalle: ${customer.neighborhood.trim()}`,
         `Açık adres: ${customer.address.trim()}`,
-        customer.delivery_note.trim() ? `Teslimat notu: ${customer.delivery_note.trim()}` : ''
+        customer.delivery_note.trim() ? `Teslimat notu: ${customer.delivery_note.trim()}` : '',
+        `Ödeme yöntemi: ${paymentMethod === 'cod' ? 'Kapıda ödeme' : 'WhatsApp PayLink talebi'}`
       ].filter(Boolean).join(' | '),
       p_items:cart.map(item => ({
         product_id:item.product.id, quantity:item.quantity
@@ -326,17 +335,6 @@ function App() {
       setOrdering(false);
       return;
     }
-    setCart([]);
-    setCartOpen(false);
-    setCheckoutOpen(false);
-    setCustomer({
-      customer_name:'', phone:'', country:'Türkiye', city:'', district:'',
-      neighborhood:'', address_title:'Ev', address:'', delivery_note:''
-    });
-const STORE_PHONE = '905435436897';
-const STORE_ADDRESS = 'Mıhali Mah. Şıh Ahmet Cad. 29/C, Kilis, Türkiye';
-const STORE_MAP = 'https://share.google/OwlTpiIHqTXmiBr8o';
-
 const orderMessage = [
   `Merhaba, FATİH HAMMADİYE üzerinden sipariş oluşturdum.`,
   `Sipariş numaram: ${data}`,
@@ -359,8 +357,7 @@ setCustomer({
   neighborhood:'', address_title:'Ev', address:'', delivery_note:''
 });
 setNotice(`${t.orderReceived} Sipariş no: ${data}`);
-
-setNotice(`${t.orderReceived} Sipariş no: ${data}`);
+    setPaymentMethod('cod');
     await refresh();
     setOrdering(false);
   };
@@ -588,7 +585,7 @@ setNotice(`${t.orderReceived} Sipariş no: ${data}`);
               { name_tr:'Yapı Malzemeleri', name_ar:'مواد البناء' }
             ]).map((c, i) => (
               <div className="categoryTile" key={c.id || i}>
-                <div className="catIcon">{[<PaintBucket/>, <Package/>, <RefreshCw/>, <ShieldCheck/>][i % 4]}</div>
+                <div className="catIcon">{[<PaintBucket key="paint"/>, <Package key="package"/>, <RefreshCw key="refresh"/>, <ShieldCheck key="shield"/>][i % 4]}</div>
                 <b>{rtl ? (c.name_ar || c.name_tr) : (c.name_tr || c.name_ar)}</b><span>{String(i + 1).padStart(2, '0')}</span>
               </div>
             ))}
